@@ -1,30 +1,33 @@
 import {
+  Entity,
   EntityComponentTypes,
   EntityDamageCause,
   GameMode,
   ItemStack,
+  Player,
   system,
 } from "@minecraft/server";
-export function wardzillaMechanics(wardzilla) {
-  let attackTimer = wardzilla.getProperty("ptd:attack_timer");
-  let deathTimer = wardzilla.getProperty("ptd:death_timer");
+import type { Vector3 } from "@minecraft/server";
+export function wardzillaMechanics(wardzilla: Entity): void {
+  let attackTimer = wardzilla.getProperty("ptd:attack_timer") as number;
+  let deathTimer = wardzilla.getProperty("ptd:death_timer") as number;
   const health = wardzilla.getComponent(
     EntityComponentTypes.Health,
-  ).currentValue;
-  const isSpawning = wardzilla.getProperty("ptd:spawning");
-  const isDead = wardzilla.getProperty("ptd:dead");
+  )?.currentValue ?? 0;
+  const isSpawning = wardzilla.getProperty("ptd:spawning") as boolean;
+  const isDead = wardzilla.getProperty("ptd:dead") as boolean;
   const wardzillaLocation = wardzilla.location;
   if (health <= 100) wardzilla.triggerEvent("ptd:dead");
   if (!isDead) {
     if (attackTimer === 0 && !isSpawning) {
       const attack = wardzilla.getProperty("ptd:attack");
       const attackType = wardzilla.getProperty("ptd:attack_type");
-      const switchAttack = wardzilla.getProperty("ptd:switch_attack");
+      const switchAttack = wardzilla.getProperty("ptd:switch_attack") as boolean;
       const targetPlayer = wardzilla.dimension.getPlayers({
         location: wardzillaLocation,
         maxDistance: 48,
         closest: 1,
-        excludeGameModes: [GameMode.creative, GameMode.spectator],
+        excludeGameModes: [GameMode.Creative, GameMode.Spectator],
       })[0];
       const targetOther = wardzilla.dimension.getEntities({
         location: wardzillaLocation,
@@ -59,8 +62,9 @@ export function wardzillaMechanics(wardzilla) {
         }
         attackTypeHandler(wardzilla, targetPlayer, attack);
       } else if (
-        otherType === "minecraft:iron_golem" ||
-        otherType === "minecraft:snow_golem"
+        targetOther &&
+        (otherType === "minecraft:iron_golem" ||
+          otherType === "minecraft:snow_golem")
       ) {
         const targetLocation = targetOther.location;
         const distance = calculateDistance(wardzillaLocation, targetLocation);
@@ -78,6 +82,7 @@ export function wardzillaMechanics(wardzilla) {
         }
         attackTypeHandler(wardzilla, targetOther, attack);
       } else if (
+        targetOther &&
         otherType !== "minecraft:iron_golem" &&
         otherType !== "minecraft:snow_golem"
       ) {
@@ -153,7 +158,7 @@ export function wardzillaMechanics(wardzilla) {
             maxDistance: 128,
             families: ["wardzilla_minion"],
           })
-          .forEach((entity) => {
+          .forEach((entity: Entity) => {
             entity?.applyDamage(9999, {
               damagingEntity: player,
               cause: EntityDamageCause.entityAttack,
@@ -177,10 +182,10 @@ export function wardzillaMechanics(wardzilla) {
   }
   return;
 }
-function attackTypeHandler(wardzilla, target, attack) {
-  let attackTimer = wardzilla.getProperty("ptd:attack_timer");
+function attackTypeHandler(wardzilla: Entity, target: Entity, attack: string | number | boolean | undefined): void {
+  let attackTimer = wardzilla.getProperty("ptd:attack_timer") as number;
   if (
-    (wardzilla != undefined || wardzilla != null || wardzilla?.isValid()) &&
+    wardzilla?.isValid &&
     target != undefined
   ) {
     if (attack === "swiperight" || attack === "swipeleft") {
@@ -195,9 +200,7 @@ function attackTypeHandler(wardzilla, target, attack) {
           system.clearRun(swipe);
         }
         if (
-          (wardzilla != undefined ||
-            wardzilla != null ||
-            wardzilla?.isValid()) &&
+          wardzilla?.isValid &&
           target != undefined
         ) {
           const wardzillaLocation = wardzilla.location;
@@ -240,8 +243,8 @@ function attackTypeHandler(wardzilla, target, attack) {
                       "minecraft:splash_potion",
                     ],
                   })
-                  .forEach((entity) => {
-                    entity.applyDamage(6, {
+.forEach((entity: Entity) => {
+                     entity.applyDamage(6, {
                       damagingEntity: wardzilla,
                       cause: EntityDamageCause.entityAttack,
                     });
@@ -263,9 +266,7 @@ function attackTypeHandler(wardzilla, target, attack) {
           system.clearRun(swipe);
         }
         if (
-          (wardzilla != undefined ||
-            wardzilla != null ||
-            wardzilla?.isValid()) &&
+          wardzilla?.isValid &&
           target != undefined
         ) {
           const wardzillaLocation = wardzilla.location;
@@ -308,8 +309,8 @@ function attackTypeHandler(wardzilla, target, attack) {
                       "minecraft:splash_potion",
                     ],
                   })
-                  .forEach((entity) => {
-                    entity.applyDamage(6, {
+.forEach((entity: Entity) => {
+                     entity.applyDamage(6, {
                       damagingEntity: wardzilla,
                       cause: EntityDamageCause.entityAttack,
                     });
@@ -331,9 +332,7 @@ function attackTypeHandler(wardzilla, target, attack) {
           system.clearRun(tailWhipSlam);
         }
         if (
-          (wardzilla != undefined ||
-            wardzilla != null ||
-            wardzilla?.isValid()) &&
+          wardzilla?.isValid &&
           target != undefined
         ) {
           const wardzillaLocation = wardzilla.location;
@@ -373,10 +372,10 @@ function attackTypeHandler(wardzilla, target, attack) {
                     "minecraft:splash_potion",
                   ],
                 })
-                .forEach((entity) => {
-                  const entityType = entity.typeId;
-                  const entityLocation = entity.location;
-                  const dx = entityLocation.x - wardzillaLocation.x;
+.forEach((entity: Entity) => {
+                   const entityType = entity.typeId;
+                   const entityLocation = entity.location;
+                   const dx = entityLocation.x - wardzillaLocation.x;
                   const dy = entityLocation.y - wardzillaLocation.y;
                   const dz = entityLocation.z - wardzillaLocation.z;
                   const distance = Math.sqrt(dx * dx + dz * dz);
@@ -396,7 +395,7 @@ function attackTypeHandler(wardzilla, target, attack) {
                     const shakeStrength =
                       ((shakeRadius - distance) / shakeRadius) * (0.1 - 0.05) +
                       0.05;
-                    entity.runCommandAsync(
+                    entity.runCommand(
                       `camerashake add @s ${shakeStrength} 1 rotational`,
                     );
                   } else if (
@@ -429,9 +428,7 @@ function attackTypeHandler(wardzilla, target, attack) {
           system.clearRun(atomicBreath);
         }
         if (
-          (wardzilla != undefined ||
-            wardzilla != null ||
-            wardzilla?.isValid()) &&
+          wardzilla?.isValid &&
           target != undefined
         ) {
           const wardzillaLocation = wardzilla.location;
@@ -465,9 +462,9 @@ function attackTypeHandler(wardzilla, target, attack) {
               .getPlayers({
                 location: wardzillaLocation,
                 maxDistance: 12,
-                excludeGameModes: [GameMode.creative, GameMode.spectator],
+                excludeGameModes: [GameMode.Creative, GameMode.Spectator],
               })
-              .forEach((player) => {
+              .forEach((player: Player) => {
                 player?.setOnFire(12, true);
                 player?.applyDamage(18, {
                   damagingEntity: wardzilla,
@@ -555,10 +552,8 @@ function attackTypeHandler(wardzilla, target, attack) {
                         });
                     } else {
                       entity.applyKnockback(
-                        nx,
-                        nz,
+                        { x: nx, z: nz },
                         knockbackhorizontalStrength,
-                        knockbackVerticalStrength,
                       );
                       entity.setOnFire(5, true);
                     }
@@ -567,7 +562,7 @@ function attackTypeHandler(wardzilla, target, attack) {
                   .getPlayers({
                     location: wardzillaLocation,
                     maxDistance: 12,
-                    excludeGameModes: [GameMode.creative, GameMode.spectator],
+                    excludeGameModes: [GameMode.Creative, GameMode.Spectator],
                   })
                   .forEach((player) => {
                     const playerLocation = player.location;
@@ -585,10 +580,8 @@ function attackTypeHandler(wardzilla, target, attack) {
                         (2 - 1) +
                       1;
                     player.applyKnockback(
-                      nx,
-                      nz,
+                      { x: nx, z: nz },
                       horizontalStrength,
-                      verticalStrength,
                     );
                     player.setOnFire(5, true);
                   });
@@ -609,9 +602,7 @@ function attackTypeHandler(wardzilla, target, attack) {
           system.clearRun(chargeShot);
         }
         if (
-          (wardzilla != undefined ||
-            wardzilla != null ||
-            wardzilla?.isValid()) &&
+          wardzilla?.isValid &&
           target != undefined
         ) {
           const wardzillaLocation = wardzilla.location;
@@ -658,7 +649,7 @@ function attackTypeHandler(wardzilla, target, attack) {
                   y: unitVector.y * speed,
                   z: unitVector.z * speed,
                 };
-                projectile.shoot(velocity);
+                projectile?.shoot(velocity);
                 const playerLocation = target.location;
                 const deltaX = playerLocation.x - projectileLocation.x;
                 const deltaY = playerLocation.y - projectileLocation.y;
@@ -693,9 +684,7 @@ function attackTypeHandler(wardzilla, target, attack) {
           system.clearRun(soulsRelease);
         }
         if (
-          (wardzilla != undefined ||
-            wardzilla != null ||
-            wardzilla?.isValid()) &&
+          wardzilla?.isValid &&
           target != undefined
         ) {
           if (
@@ -727,9 +716,7 @@ function attackTypeHandler(wardzilla, target, attack) {
           system.clearRun(warcry);
         }
         if (
-          (wardzilla != undefined ||
-            wardzilla != null ||
-            wardzilla?.isValid()) &&
+          wardzilla?.isValid &&
           target != undefined
         ) {
           const wardzillaLocation = wardzilla.location;
@@ -752,11 +739,11 @@ function attackTypeHandler(wardzilla, target, attack) {
             location: wardzillaLocation,
             minDistance: 1,
             maxDistance: 28,
-            excludeGameModes: [GameMode.creative, GameMode.spectator],
+            excludeGameModes: [GameMode.Creative, GameMode.Spectator],
           });
           if (nearbyPlayers.length > 0) {
             for (const player of nearbyPlayers) {
-              if (player?.isValid()) {
+              if (player?.isValid) {
                 const targetLocation = player?.location;
                 const speed = 1.4;
                 if (attackTimer >= 30 && attackTimer <= 70) {
@@ -779,7 +766,7 @@ function attackTypeHandler(wardzilla, target, attack) {
                     y: unitVector.y * speed,
                     z: unitVector.z * speed,
                   };
-                  player?.applyKnockback(-velocity.x, -velocity.z, 0.7, -0.2);
+                  player?.applyKnockback({ x: -velocity.x, z: -velocity.z }, 0.7);
                   player?.applyDamage(3, {
                     damagingEntity: wardzilla,
                     cause: EntityDamageCause.entityAttack,
@@ -793,7 +780,7 @@ function attackTypeHandler(wardzilla, target, attack) {
             }
             if (nearbyEntities.length > 0) {
               for (const entity of nearbyEntities) {
-                if (entity?.isValid()) {
+                if (entity?.isValid) {
                   const targetLocation = entity.location;
                   const speed = 1.4;
                   if (attackTimer >= 30 && attackTimer <= 70) {
@@ -816,7 +803,7 @@ function attackTypeHandler(wardzilla, target, attack) {
                       y: unitVector.y * speed,
                       z: unitVector.z * speed,
                     };
-                    entity?.applyKnockback(-velocity.x, -velocity.z, 0.7, -0.2);
+                    entity?.applyKnockback({ x: -velocity.x, z: -velocity.z }, 0.7);
                     entity?.applyDamage(3, {
                       damagingEntity: wardzilla,
                       cause: EntityDamageCause.entityAttack,
@@ -831,7 +818,7 @@ function attackTypeHandler(wardzilla, target, attack) {
             }
           } else if (nearbyEntities.length > 0) {
             for (const entity of nearbyEntities) {
-              if (entity?.isValid()) {
+              if (entity?.isValid) {
                 const entityType = entity.typeId;
                 const targetLocation = entity.location;
                 const knockbackSpeed = 1.4;
@@ -869,7 +856,7 @@ function attackTypeHandler(wardzilla, target, attack) {
                   )
                     entity?.applyImpulse(impulse);
                   else
-                    entity?.applyKnockback(-velocity.x, -velocity.z, 0.7, -0.2);
+                    entity?.applyKnockback({ x: -velocity.x, z: -velocity.z }, 0.7);
                   entity?.applyDamage(3, {
                     damagingEntity: wardzilla,
                     cause: EntityDamageCause.entityAttack,
@@ -902,9 +889,7 @@ function attackTypeHandler(wardzilla, target, attack) {
           system.clearRun(sonicAttack);
         }
         if (
-          (wardzilla != undefined ||
-            wardzilla != null ||
-            wardzilla?.isValid()) &&
+          wardzilla?.isValid &&
           target != undefined
         ) {
           const wardzillaLocation = wardzilla.location;
@@ -951,7 +936,7 @@ function attackTypeHandler(wardzilla, target, attack) {
                   y: unitVector.y * speed,
                   z: unitVector.z * speed,
                 };
-                projectile.shoot(velocity);
+                projectile?.shoot(velocity);
               }
               break;
           }
@@ -969,15 +954,13 @@ function attackTypeHandler(wardzilla, target, attack) {
           system.clearRun(invulnerable);
         }
         if (
-          (wardzilla != undefined ||
-            wardzilla != null ||
-            wardzilla?.isValid()) &&
+          wardzilla?.isValid &&
           target != undefined
         ) {
           const wardzillaLocation = wardzilla.location;
           const wardzillaHealth = wardzilla.getComponent(
             EntityComponentTypes.Health,
-          ).currentValue;
+          )?.currentValue ?? 0;
           switch (attackTimer) {
             case 1:
               wardzilla.triggerEvent("ptd:ranged");
@@ -988,55 +971,55 @@ function attackTypeHandler(wardzilla, target, attack) {
               summonMinion(wardzilla, wardzillaLocation);
               wardzilla
                 .getComponent(EntityComponentTypes.Health)
-                .setCurrentValue(wardzillaHealth + 15);
+                ?.setCurrentValue(wardzillaHealth + 15);
               break;
             case 25:
               summonMinion(wardzilla, wardzillaLocation);
               wardzilla
                 .getComponent(EntityComponentTypes.Health)
-                .setCurrentValue(wardzillaHealth + 15);
+                ?.setCurrentValue(wardzillaHealth + 15);
               break;
             case 30:
               summonMinion(wardzilla, wardzillaLocation);
               wardzilla
                 .getComponent(EntityComponentTypes.Health)
-                .setCurrentValue(wardzillaHealth + 15);
+                ?.setCurrentValue(wardzillaHealth + 15);
               break;
             case 35:
               summonMinion(wardzilla, wardzillaLocation);
               wardzilla
                 .getComponent(EntityComponentTypes.Health)
-                .setCurrentValue(wardzillaHealth + 15);
+                ?.setCurrentValue(wardzillaHealth + 15);
               break;
             case 40:
               summonMinion(wardzilla, wardzillaLocation);
               wardzilla
                 .getComponent(EntityComponentTypes.Health)
-                .setCurrentValue(wardzillaHealth + 15);
+                ?.setCurrentValue(wardzillaHealth + 15);
               break;
             case 45:
               summonMinion(wardzilla, wardzillaLocation);
               wardzilla
                 .getComponent(EntityComponentTypes.Health)
-                .setCurrentValue(wardzillaHealth + 15);
+                ?.setCurrentValue(wardzillaHealth + 15);
               break;
             case 50:
               summonMinion(wardzilla, wardzillaLocation);
               wardzilla
                 .getComponent(EntityComponentTypes.Health)
-                .setCurrentValue(wardzillaHealth + 15);
+                ?.setCurrentValue(wardzillaHealth + 15);
               break;
             case 55:
               summonMinion(wardzilla, wardzillaLocation);
               wardzilla
                 .getComponent(EntityComponentTypes.Health)
-                .setCurrentValue(wardzillaHealth + 15);
+                ?.setCurrentValue(wardzillaHealth + 15);
               break;
             case 60:
               summonMinion(wardzilla, wardzillaLocation);
               wardzilla
                 .getComponent(EntityComponentTypes.Health)
-                .setCurrentValue(wardzillaHealth + 15);
+                ?.setCurrentValue(wardzillaHealth + 15);
               break;
             case 65:
               wardzilla.triggerEvent("ptd:remove_invulnerable");
@@ -1044,7 +1027,7 @@ function attackTypeHandler(wardzilla, target, attack) {
           }
         }
       });
-      function summonMinion(wardzilla, wardzillaLocation) {
+      function summonMinion(wardzilla: Entity, wardzillaLocation: Vector3): void {
         const randomXZOffset = () => {
           const baseOffset = 3;
           const additionalOffset = Math.random() * 4;
@@ -1058,9 +1041,9 @@ function attackTypeHandler(wardzilla, target, attack) {
           y: wardzillaLocation.y + randomYOffset(),
           z: wardzillaLocation.z + randomXZOffset(),
         });
-        const isAirBlock = (location) => {
+        const isAirBlock = (location: Vector3): boolean => {
           const block = wardzilla.dimension.getBlock(location);
-          return block.permutation.type.id === "minecraft:air";
+          return block?.permutation.type.id === "minecraft:air";
         };
         let randomLocation = generateRandomLocation();
         let attempts = 0;
@@ -1099,9 +1082,7 @@ function attackTypeHandler(wardzilla, target, attack) {
           system.clearRun(idle);
         }
         if (
-          (wardzilla != undefined ||
-            wardzilla != null ||
-            wardzilla?.isValid()) &&
+          wardzilla?.isValid &&
           target != undefined
         ) {
           switch (attackTimer) {
@@ -1125,7 +1106,7 @@ function attackTypeHandler(wardzilla, target, attack) {
   }
   return;
 }
-export function calculateDistance(wardzillaLocation, targetLocation) {
+export function calculateDistance(wardzillaLocation: Vector3, targetLocation: Vector3): number {
   const deltaX = wardzillaLocation.x - targetLocation.x;
   const deltaY = wardzillaLocation.y - targetLocation.y;
   const deltaZ = wardzillaLocation.z - targetLocation.z;

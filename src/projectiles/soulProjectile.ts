@@ -1,7 +1,7 @@
-import { EntityComponentTypes, GameMode } from "@minecraft/server";
+import { Entity, EntityComponentTypes, GameMode } from "@minecraft/server";
 import { calculateDistance } from "../boss_phase/boss";
-export let soulsTracking = new Map();
-export function projectileHit(source, projectile, target) {
+export let soulsTracking = new Map<string, number>();
+export function projectileHit(source: Entity, projectile: Entity | undefined, target: Entity): void {
   const projectileType = projectile?.typeId;
   const targetLocation = target?.location;
   if (projectileType === "ptd:soul") {
@@ -24,7 +24,7 @@ export function projectileHit(source, projectile, target) {
   }
   return;
 }
-export function projectileExplosion(source) {
+export function projectileExplosion(source: Entity): void {
   const sourceLocation = source.location;
   const sourceType = source.typeId;
   if (sourceType === "ptd:chargeshot") {
@@ -42,7 +42,7 @@ export function projectileExplosion(source) {
       ],
     });
     for (const entity of nearbyEntities) {
-      if (entity?.isValid()) {
+      if (entity?.isValid) {
         const location = entity?.location;
         entity?.addEffect("darkness", 60, {
           amplifier: 0,
@@ -57,11 +57,11 @@ export function projectileExplosion(source) {
     }
   }
 }
-export function soulTracking(soul) {
+export function soulTracking(soul: Entity): void {
   const projectile = soul?.getComponent(EntityComponentTypes.Projectile);
   const projectileLocation = soul?.location;
   const soulId = soul.id;
-  let trackingTime = soulsTracking.get(soulId);
+  let trackingTime = soulsTracking.get(soulId) ?? 0;
   const nearbyEntity = soul.dimension.getEntities({
     location: projectileLocation,
     minDistance: 1,
@@ -80,7 +80,7 @@ export function soulTracking(soul) {
   const targetPlayer = soul.dimension.getPlayers({
     location: projectileLocation,
     closest: 1,
-    excludeGameModes: [GameMode.creative, GameMode.spectator],
+    excludeGameModes: [GameMode.Creative, GameMode.Spectator],
   })[0];
   const speed = 1;
   if (soul && targetPlayer && trackingTime > 0) {
@@ -101,7 +101,7 @@ export function soulTracking(soul) {
       y: unitVector.y * speed,
       z: unitVector.z * speed,
     };
-    projectile.shoot(velocity);
+    projectile?.shoot(velocity);
     const deltaX = targetLocation.x - projectileLocation.x;
     const deltaY = targetLocation.y - projectileLocation.y;
     const deltaZ = targetLocation.z - projectileLocation.z;
@@ -110,8 +110,8 @@ export function soulTracking(soul) {
     const pitch = Math.atan2(deltaY, horizontalDistance) * (-180 / Math.PI);
     const newRotation = { x: pitch, y: yaw };
     soul.setRotation(newRotation);
-    soul?.setProperty("ptd:rotation_x", pitch);
-    soul?.setProperty("ptd:rotation_y", yaw);
+    soul?.setProperty("ptd:rotation_x", String(pitch));
+    soul?.setProperty("ptd:rotation_y", String(yaw));
     soulsTracking.set(soulId, Math.max(trackingTime - 1, 0));
   } else if (soul && nearbyEntity && trackingTime > 0) {
     const targetLocation = nearbyEntity?.location;
@@ -131,7 +131,7 @@ export function soulTracking(soul) {
       y: unitVector.y * speed,
       z: unitVector.z * speed,
     };
-    projectile.shoot(velocity);
+    projectile?.shoot(velocity);
     const deltaX = targetLocation.x - projectileLocation.x;
     const deltaY = targetLocation.y - projectileLocation.y;
     const deltaZ = targetLocation.z - projectileLocation.z;
@@ -140,8 +140,8 @@ export function soulTracking(soul) {
     const pitch = Math.atan2(deltaY, horizontalDistance) * (-180 / Math.PI);
     const newRotation = { x: pitch, y: yaw };
     soul.setRotation(newRotation);
-    soul?.setProperty("ptd:rotation_x", pitch);
-    soul?.setProperty("ptd:rotation_y", yaw);
+    soul?.setProperty("ptd:rotation_x", String(pitch));
+    soul?.setProperty("ptd:rotation_y", String(yaw));
     soulsTracking.set(soulId, Math.max(trackingTime - 1, 0));
   } else {
     soulsTracking?.delete(soulId);

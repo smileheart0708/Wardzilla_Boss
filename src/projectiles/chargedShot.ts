@@ -1,4 +1,5 @@
-export function projectileHit(source, projectile, target) {
+import { Entity } from "@minecraft/server";
+export function projectileHit(source: Entity, projectile: Entity | undefined, target: Entity): void {
   const projectileType = projectile?.typeId;
   const targetLocation = target?.location;
   if (projectileType === "ptd:chargeshot") {

@@ -1,4 +1,5 @@
-export function onConsume(user, item) {
+import { ItemStack, Player } from "@minecraft/server";
+export function onConsume(user: Player, item: ItemStack): void {
     const itemName = item.typeId;
     if (itemName === 'ptd:wardzilla_heart') {
         user.addEffect('absorption', 99999, { amplifier: 3, showParticles: false });

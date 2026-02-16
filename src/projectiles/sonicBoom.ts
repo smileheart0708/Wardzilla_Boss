@@ -1,5 +1,5 @@
-import { EntityDamageCause } from "@minecraft/server";
-export function sonicBoom(sonicBoom) {
+import { Entity, EntityDamageCause } from "@minecraft/server";
+export function sonicBoom(sonicBoom: Entity): void {
   const sonicBoomLocation = sonicBoom.location;
   sonicBoom.dimension.spawnParticle(
     "ptd:wardzilla_sonicboom",
@@ -30,12 +30,13 @@ export function sonicBoom(sonicBoom) {
     type: "ptd:wardzilla",
   })[0];
   const wardzillaLocation = wardzilla?.location;
+  if (!wardzillaLocation) return;
   for (let dx = -2; dx <= 2; dx++) {
     for (let dy = -2; dy <= 2; dy++) {
       for (let dz = -2; dz <= 2; dz++) {
         try {
-          nearbyEntities.forEach((entity) => {
-            if (entity?.isValid()) {
+          nearbyEntities.forEach((entity: Entity) => {
+            if (entity?.isValid) {
               const entityType = entity.typeId;
               const entityLocation = entity.location;
               const dx = entityLocation.x - wardzillaLocation.x;
@@ -68,7 +69,7 @@ export function sonicBoom(sonicBoom) {
                   damagingEntity: wardzilla,
                 });
               } else {
-                entity?.applyKnockback(nx, nz, 2, 0.5);
+                entity?.applyKnockback({ x: nx, z: nz }, 2);
                 entity?.applyDamage(20, {
                   cause: EntityDamageCause.sonicBoom,
                   damagingProjectile: sonicBoom,
@@ -77,8 +78,8 @@ export function sonicBoom(sonicBoom) {
               }
             }
           });
-          nearbyItems.forEach((item) => {
-            if (item?.isValid()) item?.remove();
+          nearbyItems.forEach((item: Entity) => {
+            if (item?.isValid) item?.remove();
           });
         } catch (error) {}
       }

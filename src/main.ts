@@ -1,4 +1,4 @@
-import { system, world } from "@minecraft/server";
+import { Entity, system, world } from "@minecraft/server";
  import {
   spawningMechanics,
   wardzillaTailMechanics,
@@ -16,9 +16,9 @@ world.afterEvents.entitySpawn.subscribe((data) => {
   const entity = data.entity;
    const entityType = entity.typeId; 
   const entityId = entity.id; 
-   if (entityType === "ptd:soul")
-    
-    soulsTracking.set(entityId, 10); 
+if (entityType === "ptd:soul")
+     
+    soulsTracking.set(entityId, 10);
 });
 world.afterEvents.entityLoad.subscribe((data) => {
   
@@ -34,16 +34,16 @@ world.afterEvents.entityLoad.subscribe((data) => {
 });
 world.afterEvents.explosion.subscribe((data) => {
   
-  const source = data.source; 
-   projectileExplosion(source);
+  const source = data.source;
+   if (source) projectileExplosion(source);
   
 }); 
 world.afterEvents.entityHurt.subscribe((data) => {
   const projectile = data.damageSource.damagingProjectile;
   const source =
-    data.damageSource.damagingEntity; 
-   const entityHit = data.hurtEntity; 
-   projectileHit(
+    data.damageSource.damagingEntity;
+   const entityHit = data.hurtEntity;
+   if (source && entityHit) projectileHit(
     source,
     projectile,
     entityHit,
@@ -97,7 +97,7 @@ system.runTimeout(() => {
       });
   });
 }, 200);
-function entityFeatures(entity, typeId) {
+function entityFeatures(entity: Entity, typeId: string): void {
   if (typeId === "ptd:wardzilla_tail") {
     
      wardzillaTailMechanics(entity);

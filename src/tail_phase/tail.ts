@@ -1,10 +1,12 @@
 import {
+  Entity,
   EntityComponentTypes,
   EntityDamageCause,
   GameMode,
+  Player,
   system,
 } from "@minecraft/server";
-export function spawningMechanics(warden) {
+export function spawningMechanics(warden: Entity): void {
   const location = warden.location;
   const spawnChance = Math.floor(Math.random() * 100) + 1;
   if (spawnChance <= 25) {
@@ -13,7 +15,7 @@ export function spawningMechanics(warden) {
       location: location,
       maxDistance: 32,
     });
-    players.forEach((player) => {
+    players.forEach((player: Player) => {
       player.addEffect("darkness", 100, { amplifier: 2, showParticles: false });
     });
     let delayDespawn = system.runTimeout(() => {
@@ -23,19 +25,19 @@ export function spawningMechanics(warden) {
   }
   return;
 }
-export function wardzillaTailMechanics(wardzillaTail) {
-  let cooldown = wardzillaTail.getProperty("ptd:cooldown");
-  let tail_whip_timing = wardzillaTail.getProperty("ptd:tail_whip_timing");
+export function wardzillaTailMechanics(wardzillaTail: Entity): void {
+  let cooldown = wardzillaTail.getProperty("ptd:cooldown") as number;
+  let tail_whip_timing = wardzillaTail.getProperty("ptd:tail_whip_timing") as number;
   const tailLocation = wardzillaTail.location;
-  const isSpawning = wardzillaTail.getProperty("ptd:spawning");
-  const isAttacking = wardzillaTail.getProperty("ptd:attacking");
-  const isDead = wardzillaTail.getProperty("ptd:dead");
+  const isSpawning = wardzillaTail.getProperty("ptd:spawning") as boolean;
+  const isAttacking = wardzillaTail.getProperty("ptd:attacking") as boolean;
+  const isDead = wardzillaTail.getProperty("ptd:dead") as boolean;
   const health = wardzillaTail.getComponent(
     EntityComponentTypes.Health,
-  ).currentValue;
+  )?.currentValue ?? 0;
   const nearbyPlayer = wardzillaTail.dimension.getPlayers({
     location: tailLocation,
-    excludeGameModes: [GameMode.creative, GameMode.spectator],
+    excludeGameModes: [GameMode.Creative, GameMode.Spectator],
     maxDistance: 12,
     closest: 1,
   })[0];
@@ -117,8 +119,8 @@ export function wardzillaTailMechanics(wardzillaTail) {
                 "minecraft:splash_potion",
               ],
             })
-            .forEach((entity) => {
-              const entityType = entity.typeId;
+.forEach((entity: Entity) => {
+               const entityType = entity.typeId;
               const entityLocation = entity.location;
               const dx = entityLocation.x - shockwaveLocation.x;
               const dy = entityLocation.y - shockwaveLocation.y;
@@ -138,7 +140,7 @@ export function wardzillaTailMechanics(wardzillaTail) {
                 const shakeStrength =
                   ((shakeRadius - distance) / shakeRadius) * (0.1 - 0.05) +
                   0.05;
-                entity.runCommandAsync(
+                entity.runCommand(
                   `camerashake add @s ${shakeStrength} 1 rotational`,
                 );
               } else if (
@@ -211,8 +213,8 @@ export function wardzillaTailMechanics(wardzillaTail) {
                 "minecraft:splash_potion",
               ],
             })
-            .forEach((entity) => {
-              const entityType = entity.typeId;
+.forEach((entity: Entity) => {
+               const entityType = entity.typeId;
               const entityLocation = entity.location;
               const dx = entityLocation.x - shockwaveLocation.x;
               const dy = entityLocation.y - shockwaveLocation.y;
@@ -232,7 +234,7 @@ export function wardzillaTailMechanics(wardzillaTail) {
                 const shakeStrength =
                   ((shakeRadius - distance) / shakeRadius) * (0.1 - 0.05) +
                   0.05;
-                entity.runCommandAsync(
+                entity.runCommand(
                   `camerashake add @s ${shakeStrength} 1 rotational`,
                 );
               } else if (
@@ -305,8 +307,8 @@ export function wardzillaTailMechanics(wardzillaTail) {
                 "minecraft:splash_potion",
               ],
             })
-            .forEach((entity) => {
-              const entityType = entity.typeId;
+.forEach((entity: Entity) => {
+               const entityType = entity.typeId;
               const entityLocation = entity.location;
               const dx = entityLocation.x - shockwaveLocation.x;
               const dy = entityLocation.y - shockwaveLocation.y;
@@ -326,7 +328,7 @@ export function wardzillaTailMechanics(wardzillaTail) {
                 const shakeStrength =
                   ((shakeRadius - distance) / shakeRadius) * (0.1 - 0.05) +
                   0.05;
-                entity.runCommandAsync(
+                entity.runCommand(
                   `camerashake add @s ${shakeStrength} 1 rotational`,
                 );
               } else if (
