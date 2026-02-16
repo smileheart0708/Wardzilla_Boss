@@ -1,0 +1,18 @@
+{
+  "resource_pack_name": "Wardzilla Boss",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "ptd_wardzilla_heart": {
+      "textures": "textures/items/wardzilla_heart"
+    },
+    "ptd_wardzilla_spawner": {
+      "textures": "textures/items/wardzilla"
+    },
+    "ptd_wardzilla_tail_spawner": {
+      "textures": "textures/items/wardzilla_tail"
+    },
+    "ptd_wardzilla_minion_spawner": {
+      "textures": "textures/items/wardzilla_minion"
+    }
+  }
+}

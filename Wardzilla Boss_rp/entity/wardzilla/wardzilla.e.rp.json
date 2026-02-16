@@ -1,0 +1,88 @@
+{
+  "format_version": "1.20.41",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ptd:wardzilla",
+      "materials": {
+        "default": "entity_emissive_alpha",
+        "atomic_breath": "entity_beam_additive"
+      },
+      "textures": {
+        "default": "textures/entity/wardzilla/wardzilla"
+      },
+      "geometry": {
+        "default": "geometry.wardzilla"
+      },
+      "animations": {
+        "spawn": "animation.wardzilla.spawn",
+        "aura": "animation.wardzilla.aura",
+        "idle": "animation.wardzilla.idle",
+        "walk": "animation.wardzilla.walk",
+        "swiperight": "animation.wardzilla.swiperight",
+        "swipeleft": "animation.wardzilla.swipeleft",
+        "swipeboth": "animation.wardzilla.swipeboth",
+        "soulsrelease": "animation.wardzilla.soulsrelease",
+        "chargeshot": "animation.wardzilla.chargeshot",
+        "tailwhipslam": "animation.wardzilla.tailwhipslam",
+        "sonicboom": "animation.wardzilla.sonicboom",
+        "warcry": "animation.wardzilla.warcry",
+        "atomicbreath": "animation.wardzilla.atomicbreath",
+        "invulnerablestart": "animation.wardzilla.invulnerablestart",
+        "invulnerable": "animation.wardzilla.invulnerable",
+        "invulnerableend": "animation.wardzilla.invulnerableend",
+        "death": "animation.wardzilla.death",
+        "general": "controller.animation.wardzilla.general",
+        "controller.general": "controller.animation.wardzilla.general_controller"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.attack = math.sin(v.attack_time * 25);",
+          "v.attack_timer = q.property('ptd:attack_timer');"
+        ],
+        "animate": [
+          "aura",
+          "controller.general"
+        ]
+      },
+      "particle_effects": {
+        "chargeshot": "ptd:chargeshot",
+        "sonicboom_pre_2": "ptd:sonicboom_pre_2",
+        "sonicboom_pre": "ptd:sonicboom_pre",
+        "aura": "ptd:aura",
+        "atomic_2": "ptd:atomic_2",
+        "atomic_dust_2": "ptd:atomic_dust_2",
+        "atomic_dust_3": "ptd:atomic_dust_3",
+        "atomic_dust": "ptd:atomic_dust",
+        "atomic_pre": "ptd:atomic_pre",
+        "dust_post": "ptd:dust_post",
+        "dust": "ptd:dust",
+        "atomic": "ptd:atomic",
+        "heal": "ptd:heal",
+        "soul": "ptd:soul",
+        "speck_2": "ptd:speck_2",
+        "speck": "ptd:speck",
+        "warcry": "ptd:warcry"
+      },
+      "sound_effects": {
+        "emerge": "mob.warden.emerge",
+        "dig": "mob.warden.dig",
+        "sniff": "mob.warden.sniff",
+        "angry": "mob.warden.angry",
+        "roar": "mob.warden.roar",
+        "step": "mob.warden.step",
+        "death": "mob.warden.death",
+        "sonic_charge": "mob.warden.sonic_charge",
+        "sonic_boom": "mob.warden.sonic_boom",
+        "whip": "mob.wither.break_block",
+        "release_soul": "mob.wardzilla.release_soul",
+        "tentacle": "mob.wardzilla.tentacle"
+      },
+      "render_controllers": [
+        "controller.render.wardzilla"
+      ],
+      "spawn_egg": {
+        "texture": "ptd_wardzilla_spawner"
+      }
+    }
+  }
+}

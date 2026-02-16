@@ -1,0 +1,337 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.wardzilla.general_controller": {
+      "states": {
+        "default": {
+          "animations": [
+            "spawn"
+          ],
+          "transitions": [
+            {
+              "general": "q.property('ptd:spawning') == false"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "general": {
+          "animations": [
+            "general"
+          ]
+        }
+      }
+    },
+    "controller.animation.wardzilla.general": {
+      "states": {
+        "default": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "walking": "q.ground_speed > 0.3"
+            },
+            {
+              "swiperight": "q.property('ptd:attack') == 'swiperight'"
+            },
+            {
+              "swipeleft": "q.property('ptd:attack') == 'swipeleft'"
+            },
+            {
+              "swipeboth": "q.property('ptd:attack') == 'swipeboth'"
+            },
+            {
+              "tailwhipslam": "q.property('ptd:attack') == 'tailwhipslam'"
+            },
+            {
+              "atomicbreath": "q.property('ptd:attack') == 'atomicbreath'"
+            },
+            {
+              "invulnerablestart": "q.property('ptd:attack') == 'invulnerable'"
+            },
+            {
+              "soulsrelease": "q.property('ptd:attack') == 'soulsrelease'"
+            },
+            {
+              "chargeshot": "q.property('ptd:attack') == 'chargeshot'"
+            },
+            {
+              "sonicboom": "q.property('ptd:attack') == 'sonicboom'"
+            },
+            {
+              "warcry": "q.property('ptd:attack') == 'warcry'"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "walking": {
+          "animations": [
+            "walk"
+          ],
+          "transitions": [
+            {
+              "default": "q.ground_speed < 0.3"
+            },
+            {
+              "swiperight": "q.property('ptd:attack') == 'swiperight'"
+            },
+            {
+              "swipeleft": "q.property('ptd:attack') == 'swipeleft'"
+            },
+            {
+              "swipeboth": "q.property('ptd:attack') == 'swipeboth'"
+            },
+            {
+              "tailwhipslam": "q.property('ptd:attack') == 'tailwhipslam'"
+            },
+            {
+              "atomicbreath": "q.property('ptd:attack') == 'atomicbreath'"
+            },
+            {
+              "invulnerablestart": "q.property('ptd:attack') == 'invulnerable'"
+            },
+            {
+              "soulsrelease": "q.property('ptd:attack') == 'soulsrelease'"
+            },
+            {
+              "chargeshot": "q.property('ptd:attack') == 'chargeshot'"
+            },
+            {
+              "sonicboom": "q.property('ptd:attack') == 'sonicboom'"
+            },
+            {
+              "warcry": "q.property('ptd:attack') == 'warcry'"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "swiperight": {
+          "animations": [
+            "swiperight"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished && q.ground_speed < 0.3"
+            },
+            {
+              "walking": "q.all_animations_finished && q.ground_speed > 0.3"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "swipeleft": {
+          "animations": [
+            "swipeleft"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished && q.ground_speed < 0.3"
+            },
+            {
+              "walking": "q.all_animations_finished && q.ground_speed > 0.3"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "swipeboth": {
+          "animations": [
+            "swipeboth"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished && q.ground_speed < 0.3"
+            },
+            {
+              "walking": "q.all_animations_finished && q.ground_speed > 0.3"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "tailwhipslam": {
+          "animations": [
+            "tailwhipslam"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished && q.ground_speed < 0.3"
+            },
+            {
+              "walking": "q.all_animations_finished && q.ground_speed > 0.3"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "atomicbreath": {
+          "animations": [
+            "atomicbreath"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished && q.ground_speed < 0.3"
+            },
+            {
+              "walking": "q.all_animations_finished && q.ground_speed > 0.3"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "invulnerablestart": {
+          "animations": [
+            "invulnerablestart"
+          ],
+          "transitions": [
+            {
+              "invulnerable": "q.all_animations_finished"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "invulnerable": {
+          "animations": [
+            "invulnerable"
+          ],
+          "transitions": [
+            {
+              "invulnerableend": "q.all_animations_finished"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "invulnerableend": {
+          "animations": [
+            "invulnerableend"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished && q.ground_speed < 0.3"
+            },
+            {
+              "walking": "q.all_animations_finished && q.ground_speed > 0.3"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "soulsrelease": {
+          "animations": [
+            "soulsrelease"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished && q.ground_speed < 0.3"
+            },
+            {
+              "walking": "q.all_animations_finished && q.ground_speed > 0.3"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "chargeshot": {
+          "animations": [
+            "chargeshot"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished && q.ground_speed < 0.3"
+            },
+            {
+              "walking": "q.all_animations_finished && q.ground_speed > 0.3"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "sonicboom": {
+          "animations": [
+            "sonicboom"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished && q.ground_speed < 0.3"
+            },
+            {
+              "walking": "q.all_animations_finished && q.ground_speed > 0.3"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "warcry": {
+          "animations": [
+            "warcry"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished && q.ground_speed < 0.3"
+            },
+            {
+              "walking": "q.all_animations_finished && q.ground_speed > 0.3"
+            },
+            {
+              "death": "q.property('ptd:dead') == true"
+            }
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true
+        }
+      }
+    }
+  }
+}

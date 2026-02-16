@@ -1,0 +1,844 @@
+{
+  "format_version": "1.20.41",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ptd:wardzilla",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "ptd:spawning": {
+          "type": "bool",
+          "client_sync": true,
+          "default": true
+        },
+        "ptd:attack_type": {
+          "type": "enum",
+          "client_sync": true,
+          "default": "melee",
+          "values": [
+            "melee",
+            "ranged"
+          ]
+        },
+        "ptd:attack": {
+          "type": "enum",
+          "client_sync": true,
+          "default": "none",
+          "values": [
+            "none",
+            "idle",
+            "swiperight",
+            "swipeleft",
+            "swipeboth",
+            "tailwhipslam",
+            "atomicbreath",
+            "soulsrelease",
+            "chargeshot",
+            "warcry",
+            "sonicboom",
+            "invulnerable"
+          ]
+        },
+        "ptd:switch_attack": {
+          "type": "bool",
+          "client_sync": false,
+          "default": false
+        },
+        "ptd:invulnerable": {
+          "type": "bool",
+          "client_sync": true,
+          "default": false
+        },
+        "ptd:attack_timer": {
+          "type": "int",
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            300
+          ]
+        },
+        "ptd:death_timer": {
+          "type": "int",
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            400
+          ]
+        },
+        "ptd:attack_cooldown": {
+          "type": "int",
+          "client_sync": false,
+          "default": 0,
+          "range": [
+            0,
+            20
+          ]
+        },
+        "ptd:dead": {
+          "type": "bool",
+          "client_sync": true,
+          "default": false
+        }
+      },
+      "animations": {
+        "walk": "animation.wardzilla.walk",
+        "walk_controller": "controller.animation.wardzilla.walk"
+      },
+      "scripts": {
+        "animate": [
+          "walk_controller"
+        ]
+      }
+    },
+    "component_groups": {
+      "ptd:wardzilla_spawning": {
+        "minecraft:collision_box": {
+          "height": 0,
+          "width": 0
+        },
+        "minecraft:timer": {
+          "time": 22,
+          "looping": false,
+          "time_down_event": {
+            "event": "ptd:on_spawn_end",
+            "target": "self"
+          }
+        },
+        "minecraft:damage_sensor": {
+          "triggers": {
+            "cause": "all",
+            "deals_damage": false
+          }
+        }
+      },
+      "ptd:wardzilla_dead": {
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false
+            }
+          ]
+        }
+      },
+      "ptd:wardzilla_despawn": {
+        "minecraft:instant_despawn": {
+          "remove_child_entities": false
+        }
+      },
+      "ptd:wardzilla_default": {
+        "minecraft:collision_box": {
+          "width": 2.5,
+          "height": 5.7
+        },
+        "minecraft:pushable": {
+          "is_pushable": false,
+          "is_pushable_by_piston": true
+        },
+        "minecraft:movement.basic": {},
+        "minecraft:navigation.walk": {
+          "avoid_damage_blocks": true,
+          "can_pass_doors": true,
+          "can_jump": true,
+          "is_amphibious": true
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 3
+        },
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "on_damage": {
+                "filters": {
+                  "test": "actor_health",
+                  "subject": "self",
+                  "operator": "<=",
+                  "value": 10
+                }
+              },
+              "deals_damage": false
+            }
+          ]
+        },
+        "minecraft:behavior.nearest_prioritized_attackable_target": {
+          "priority": 0,
+          "must_see": false,
+          "attack_interval": 1,
+          "reselect_targets": true,
+          "must_see_forget_duration": 5,
+          "entity_types": [
+            {
+              "priority": 0,
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "max_dist": 128
+            },
+            {
+              "priority": 1,
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "irongolem"
+                  }
+                ]
+              },
+              "max_dist": 128
+            },
+            {
+              "priority": 1,
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "snowgolem"
+                  }
+                ]
+              },
+              "max_dist": 128
+            },
+            {
+              "priority": 2,
+              "filters": {
+                "any_of": [
+                  {
+                    "all_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "monster"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "operator": "!=",
+                        "value": "wardzilla"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 128
+            }
+          ]
+        }
+      },
+      "ptd:wardzilla_melee": {
+        "minecraft:attack": {
+          "damage": 0
+        },
+        "minecraft:movement": {
+          "max": 0.25
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 4
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 5
+        }
+      },
+      "ptd:wardzilla_ranged": {
+        "minecraft:movement": {
+          "max": 0
+        }
+      },
+      "ptd:soulsrelease": {
+        "minecraft:spawn_entity": {
+          "entities": {
+            "spawn_entity": "ptd:soul",
+            "single_use": true,
+            "max_wait_time": 0,
+            "min_wait_time": 0,
+            "num_to_spawn": 1
+          }
+        }
+      },
+      "ptd:chargeshot": {
+        "minecraft:spawn_entity": {
+          "entities": {
+            "spawn_entity": "ptd:chargeshot",
+            "single_use": true,
+            "max_wait_time": 0,
+            "min_wait_time": 0,
+            "num_to_spawn": 1
+          }
+        }
+      },
+      "ptd:sonic_boom": {
+        "minecraft:spawn_entity": {
+          "entities": {
+            "spawn_entity": "ptd:sonic_boom",
+            "single_use": true,
+            "max_wait_time": 0,
+            "min_wait_time": 0,
+            "num_to_spawn": 1
+          }
+        }
+      },
+      "ptd:wardzilla_invulnerable": {
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false
+            }
+          ]
+        }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "ptd:wardzilla_spawning"
+          ]
+        }
+      },
+      "ptd:on_spawn_end": {
+        "sequence": [
+          {
+            "set_property": {
+              "ptd:spawning": false
+            }
+          },
+          {
+            "set_property": {
+              "ptd:switch_attack": true
+            }
+          },
+          {
+            "remove": {
+              "component_groups": [
+                "ptd:wardzilla_spawning"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ptd:wardzilla_default",
+                "ptd:wardzilla_melee"
+              ]
+            }
+          }
+        ]
+      },
+      "ptd:melee_range": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "actor_health",
+              "subject": "self",
+              "operator": ">=",
+              "value": 2500
+            },
+            "randomize": [
+              {
+                "weight": 100,
+                "set_property": {
+                  "ptd:attack": "swiperight"
+                }
+              },
+              {
+                "weight": 100,
+                "set_property": {
+                  "ptd:attack": "swipeleft"
+                }
+              },
+              {
+                "weight": 100,
+                "set_property": {
+                  "ptd:attack": "swipeboth"
+                }
+              },
+              {
+                "weight": 85,
+                "set_property": {
+                  "ptd:attack": "tailwhipslam"
+                }
+              },
+              {
+                "weight": 70,
+                "set_property": {
+                  "ptd:attack": "atomicbreath"
+                }
+              },
+              {
+                "weight": 15,
+                "set_property": {
+                  "ptd:attack": "invulnerable"
+                }
+              }
+            ]
+          },
+          {
+            "filters": {
+              "test": "actor_health",
+              "subject": "self",
+              "operator": "<=",
+              "value": 2500
+            },
+            "randomize": [
+              {
+                "weight": 100,
+                "set_property": {
+                  "ptd:attack": "swiperight"
+                }
+              },
+              {
+                "weight": 100,
+                "set_property": {
+                  "ptd:attack": "swipeleft"
+                }
+              },
+              {
+                "weight": 100,
+                "set_property": {
+                  "ptd:attack": "swipeboth"
+                }
+              },
+              {
+                "weight": 85,
+                "set_property": {
+                  "ptd:attack": "atomicbreath"
+                }
+              },
+              {
+                "weight": 80,
+                "set_property": {
+                  "ptd:attack": "tailwhipslam"
+                }
+              },
+              {
+                "weight": 30,
+                "set_property": {
+                  "ptd:attack": "invulnerable"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ptd:medium_range": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "actor_health",
+              "subject": "self",
+              "operator": ">=",
+              "value": 2500
+            },
+            "randomize": [
+              {
+                "weight": 300,
+                "set_property": {
+                  "ptd:attack": "idle"
+                }
+              },
+              {
+                "weight": 100,
+                "set_property": {
+                  "ptd:attack": "tailwhipslam"
+                }
+              },
+              {
+                "weight": 80,
+                "set_property": {
+                  "ptd:attack": "atomicbreath"
+                }
+              },
+              {
+                "weight": 70,
+                "set_property": {
+                  "ptd:attack": "sonicboom"
+                }
+              },
+              {
+                "weight": 40,
+                "set_property": {
+                  "ptd:attack": "chargeshot"
+                }
+              },
+              {
+                "weight": 20,
+                "set_property": {
+                  "ptd:attack": "warcry"
+                }
+              },
+              {
+                "weight": 20,
+                "set_property": {
+                  "ptd:attack": "soulsrelease"
+                }
+              },
+              {
+                "weight": 10,
+                "set_property": {
+                  "ptd:attack": "invulnerable"
+                }
+              }
+            ]
+          },
+          {
+            "filters": {
+              "test": "actor_health",
+              "subject": "self",
+              "operator": "<=",
+              "value": 2500
+            },
+            "randomize": [
+              {
+                "weight": 300,
+                "set_property": {
+                  "ptd:attack": "idle"
+                }
+              },
+              {
+                "weight": 100,
+                "set_property": {
+                  "ptd:attack": "tailwhipslam"
+                }
+              },
+              {
+                "weight": 80,
+                "set_property": {
+                  "ptd:attack": "atomicbreath"
+                }
+              },
+              {
+                "weight": 70,
+                "set_property": {
+                  "ptd:attack": "sonicboom"
+                }
+              },
+              {
+                "weight": 40,
+                "set_property": {
+                  "ptd:attack": "chargeshot"
+                }
+              },
+              {
+                "weight": 40,
+                "set_property": {
+                  "ptd:attack": "invulnerable"
+                }
+              },
+              {
+                "weight": 20,
+                "set_property": {
+                  "ptd:attack": "warcry"
+                }
+              },
+              {
+                "weight": 20,
+                "set_property": {
+                  "ptd:attack": "soulsrelease"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ptd:long_range": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "actor_health",
+              "subject": "self",
+              "operator": ">=",
+              "value": 2500
+            },
+            "randomize": [
+              {
+                "weight": 350,
+                "set_property": {
+                  "ptd:attack": "idle"
+                }
+              },
+              {
+                "weight": 30,
+                "set_property": {
+                  "ptd:attack": "chargeshot"
+                }
+              },
+              {
+                "weight": 30,
+                "set_property": {
+                  "ptd:attack": "sonicboom"
+                }
+              },
+              {
+                "weight": 20,
+                "filters": {
+                  "test": "target_distance",
+                  "subject": "other",
+                  "operator": "<=",
+                  "value": 28
+                },
+                "set_property": {
+                  "ptd:attack": "warcry"
+                }
+              },
+              {
+                "weight": 20,
+                "set_property": {
+                  "ptd:attack": "soulsrelease"
+                }
+              },
+              {
+                "weight": 10,
+                "set_property": {
+                  "ptd:attack": "invulnerable"
+                }
+              }
+            ]
+          },
+          {
+            "filters": {
+              "test": "actor_health",
+              "subject": "self",
+              "operator": "<=",
+              "value": 2500
+            },
+            "randomize": [
+              {
+                "weight": 350,
+                "set_property": {
+                  "ptd:attack": "idle"
+                }
+              },
+              {
+                "weight": 30,
+                "set_property": {
+                  "ptd:attack": "chargeshot"
+                }
+              },
+              {
+                "weight": 30,
+                "set_property": {
+                  "ptd:attack": "sonicboom"
+                }
+              },
+              {
+                "weight": 30,
+                "set_property": {
+                  "ptd:attack": "invulnerable"
+                }
+              },
+              {
+                "weight": 20,
+                "filters": {
+                  "test": "target_distance",
+                  "subject": "other",
+                  "operator": "<=",
+                  "value": 28
+                },
+                "set_property": {
+                  "ptd:attack": "warcry"
+                }
+              },
+              {
+                "weight": 20,
+                "set_property": {
+                  "ptd:attack": "soulsrelease"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ptd:melee": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ptd:wardzilla_ranged"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ptd:wardzilla_melee"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "ptd:attack_type": "melee"
+            }
+          }
+        ]
+      },
+      "ptd:ranged": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ptd:wardzilla_melee"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ptd:wardzilla_ranged"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "ptd:attack_type": "melee"
+            }
+          }
+        ]
+      },
+      "ptd:sonic_boom": {
+        "add": {
+          "component_groups": [
+            "ptd:sonic_boom"
+          ]
+        }
+      },
+      "ptd:shoot_chargeshot": {
+        "add": {
+          "component_groups": [
+            "ptd:chargeshot"
+          ]
+        }
+      },
+      "ptd:shoot_soul": {
+        "add": {
+          "component_groups": [
+            "ptd:soulsrelease"
+          ]
+        }
+      },
+      "ptd:invulnerable": {
+        "sequence": [
+          {
+            "set_property": {
+              "ptd:invulnerable": true
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ptd:wardzilla_invulnerable"
+              ]
+            }
+          }
+        ]
+      },
+      "ptd:remove_invulnerable": {
+        "sequence": [
+          {
+            "set_property": {
+              "ptd:invulnerable": false
+            }
+          },
+          {
+            "remove": {
+              "component_groups": [
+                "ptd:wardzilla_invulnerable"
+              ]
+            }
+          }
+        ]
+      },
+      "ptd:dead": {
+        "sequence": [
+          {
+            "set_property": {
+              "ptd:dead": true
+            }
+          },
+          {
+            "remove": {
+              "component_groups": [
+                "ptd:wardzilla_default",
+                "ptd:wardzilla_melee",
+                "ptd:wardzilla_ranged"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ptd:wardzilla_dead"
+              ]
+            }
+          }
+        ]
+      },
+      "ptd:despawn": {
+        "sequence": [
+          {
+            "set_property": {
+              "ptd:dead": true
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ptd:wardzilla_despawn"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "components": {
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:type_family": {
+        "family": [
+          "wardzilla",
+          "mob",
+          "monster"
+        ]
+      },
+      "minecraft:health": {
+        "value": 5000,
+        "max": 5000
+      },
+      "minecraft:boss": {
+        "hud_range": 64,
+        "name": "Wardzilla",
+        "should_darken_sky": false
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:behavior.melee_box_attack": {
+        "priority": 2,
+        "can_spread_on_fire": true,
+        "horizontal_reach": 0,
+        "cooldown_time": 999999999
+      },
+      "minecraft:jump.static": {},
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:follow_range": {
+        "value": 256,
+        "max": 512
+      },
+      "minecraft:persistent": {},
+      "minecraft:tick_world": {
+        "never_despawn": true,
+        "radius": 2
+      },
+      "minecraft:physics": {},
+      "minecraft:conditional_bandwidth_optimization": {}
+    }
+  }
+}

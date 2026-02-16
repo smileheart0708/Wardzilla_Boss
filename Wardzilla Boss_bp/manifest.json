@@ -1,0 +1,59 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "authors": [
+      "Peach Tree Developmnet, LLC"
+    ],
+    "url": "https://peachtreedevelopment.net"
+  },
+  "header": {
+    "name": "pack.name",
+    "description": "pack.description",
+    "min_engine_version": [
+      1,
+      21,
+      20
+    ],
+    "uuid": "8c975f13-2c30-49e8-8844-8fc03ff4d988",
+    "version": [
+      1,
+      0,
+      1
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "uuid": "3e5b5a05-2c48-4989-b0e0-49c83907d7bf",
+      "entry": "scripts/ptd/wardzilla/main.js",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "data",
+      "uuid": "88c78ebf-5ffe-4d54-bd59-7b4560c4edc6",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "23a7bf20-2a6a-408f-ab66-9e133c396486",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.13.0"
+    }
+  ]
+}

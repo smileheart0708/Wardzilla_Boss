@@ -1,0 +1,133 @@
+{
+  "format_version": "1.19.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ptd:soul",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "runtime_identifier": "minecraft:snowball",
+      "properties": {
+        "ptd:rotation_x": {
+          "type": "float",
+          "default": 0,
+          "range": [
+            -360,
+            360
+          ],
+          "client_sync": true
+        },
+        "ptd:rotation_y": {
+          "type": "float",
+          "default": 0,
+          "range": [
+            -360,
+            360
+          ],
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "ptd:start_despawn": {
+        "minecraft:timer": {
+          "time": 10,
+          "looping": true,
+          "time_down_event": {
+            "event": "ptd:despawn",
+            "target": "self"
+          }
+        }
+      },
+      "ptd:despawn": {
+        "minecraft:instant_despawn": {
+          "remove_child_entities": true
+        }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {},
+      "ptd:despawn": {
+        "add": {
+          "component_groups": [
+            "ptd:despawn"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:custom_hit_test": {
+        "hitboxes": [
+          {
+            "width": 0.1,
+            "height": 0.1,
+            "pivot": [
+              0,
+              0.05,
+              0
+            ]
+          }
+        ]
+      },
+      "minecraft:type_family": {
+        "family": [
+          "projectile",
+          "soul",
+          "wardzilla"
+        ]
+      },
+      "minecraft:tick_world": {
+        "distance_to_players": 256,
+        "never_despawn": false,
+        "radius": 2
+      },
+      "minecraft:timer": {
+        "time": 10,
+        "looping": true,
+        "time_down_event": {
+          "event": "ptd:despawn",
+          "target": "self"
+        }
+      },
+      "minecraft:projectile": {
+        "on_hit": {
+          "impact_damage": {
+            "damage": 12,
+            "catch_fire": true,
+            "knockback": true,
+            "destroy_on_hit": true
+          }
+        },
+        "shoot_target": true,
+        "catch_fire": true,
+        "power": 1.5,
+        "gravity": 0,
+        "inertia": 1,
+        "liquid_inertia": 0.9,
+        "anchor": 0,
+        "angle_offset": 0,
+        "offset": [
+          0,
+          4.4,
+          1
+        ],
+        "semi_random_diff_damage": true,
+        "uncertainty_multiplier": 0,
+        "uncertainty_base": 0,
+        "reflect_on_hurt": false
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_optimized_distance": 80,
+          "max_dropped_ticks": 10,
+          "use_motion_prediction_hints": true
+        }
+      }
+    }
+  }
+}

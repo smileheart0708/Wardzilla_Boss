@@ -1,0 +1,23 @@
+{
+  "scripts": {
+    "typecheck": "tsc",
+    "build": "esbuild src/main.ts --bundle --outfile=\"Wardzilla Boss_bp/scripts/ptd/wardzilla/main.js\" --external:@minecraft/server --external:@minecraft/server-ui --external:@minecraft/server-gametest --format=esm --platform=browser",
+    "clean": "rimraf \"Wardzilla Boss_bp/scripts/ptd/wardzilla\"",
+    "rebuild": "bun run clean && bun run build"
+  },
+  "dependencies": {
+    "@minecraft/server": "^2.5.0",
+    "@minecraft/server-gametest": "^1.0.0-beta.1.21.60-preview.24",
+    "@minecraft/server-ui": "^2.0.0",
+    "json5": "^2.2.3"
+  },
+  "name": "wardzilla_boss_v1.0.1",
+  "private": true,
+  "devDependencies": {
+    "@minecraft/core-build-tasks": "^5.7.0",
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

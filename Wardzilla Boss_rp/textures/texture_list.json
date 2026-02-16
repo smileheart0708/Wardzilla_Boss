@@ -1,0 +1,20 @@
+[
+  "textures/items/wardzilla",
+  "textures/particle/particles",
+  "textures/items/wardzilla_tail",
+  "textures/items/wardzilla_heart",
+  "textures/items/wardzilla_minion",
+  "textures/particle/wardzilla/slash",
+  "textures/entity/wardzilla/wardzilla",
+  "textures/particle/wardzilla/wz_dust",
+  "textures/particle/wardzilla/wz_glow",
+  "textures/particle/wardzilla/wz_heal",
+  "textures/particle/wardzilla/wz_soul",
+  "textures/particle/wardzilla/wz_pixel",
+  "textures/particle/wardzilla/wz_speck",
+  "textures/entity/projectiles/sonic_boom",
+  "textures/entity/wardzilla/wardzilla_tail",
+  "textures/entity/wardzilla/wardzilla_minion",
+  "textures/entity/projectiles/general_projectile",
+  "textures/entity/projectiles/soul_flame_projectile"
+]

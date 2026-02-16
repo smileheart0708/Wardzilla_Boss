@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.wardzilla": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "breath": "Material.atomic_breath"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "overlay_color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": "q.property('ptd:invulnerable') == true && ((v.attack_timer >= 20 && v.attack_timer <= 22) || (v.attack_timer >= 25 && v.attack_timer <= 27) || (v.attack_timer >= 30 && v.attack_timer <= 32) || (v.attack_timer >= 35 && v.attack_timer <= 37) || (v.attack_timer >= 40 && v.attack_timer <= 42) || (v.attack_timer >= 45 && v.attack_timer <= 47) || (v.attack_timer >= 50 && v.attack_timer <= 52) || (v.attack_timer >= 55 && v.attack_timer <= 57) || (v.attack_timer >= 60 && v.attack_timer <= 62)) ? 1 : 0"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.41",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ptd:tailwhip_knockback",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/projectiles/general_projectile"
+      },
+      "geometry": {
+        "default": "geometry.general_projectile"
+      },
+      "render_controllers": [
+        "controller.render.general_projectile"
+      ]
+    }
+  }
+}

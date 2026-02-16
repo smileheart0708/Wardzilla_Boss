@@ -1,0 +1,43 @@
+{
+  "format_version": "1.20.41",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ptd:wardzilla_tail",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/wardzilla/wardzilla_tail"
+      },
+      "geometry": {
+        "default": "geometry.wardzilla_tail"
+      },
+      "animations": {
+        "spawn": "animation.wardzilla_tail.spawn",
+        "face_player": "animation.wardzilla_tail.face_player",
+        "idle": "animation.wardzilla_tail.idle",
+        "attack": "animation.wardzilla_tail.attack",
+        "death": "animation.wardzilla_tail.death",
+        "general": "controller.animation.wardzilla_tail.general"
+      },
+      "scripts": {
+        "animate": [
+          "general",
+          {
+            "face_player": "q.property('ptd:dead') == false"
+          }
+        ]
+      },
+      "particle_effects": {
+        "speck": "ptd:speck",
+        "dust": "ptd:dust"
+      },
+      "render_controllers": [
+        "controller.render.wardzilla_tail"
+      ],
+      "spawn_egg": {
+        "texture": "ptd_wardzilla_tail_spawner"
+      }
+    }
+  }
+}

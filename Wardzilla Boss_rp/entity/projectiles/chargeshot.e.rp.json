@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ptd:chargeshot",
+      "materials": {
+        "default": "soul"
+      },
+      "textures": {
+        "default": "textures/entity/projectiles/soul_flame_projectile"
+      },
+      "geometry": {
+        "default": "geometry.soul"
+      },
+      "animations": {
+        "idle": "animation.soul_projectile.idle",
+        "rotate": "animation.soul_projectile.rotate"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.x_rot = q.property('ptd:rotation_x');",
+          "v.y_rot = q.property('ptd:rotation_y');"
+        ],
+        "animate": [
+          "idle",
+          "rotate"
+        ]
+      },
+      "particle_effects": {
+        "soul_trail": "ptd:soul_trail",
+        "soul_flame_trail": "ptd:soul_flame_trail"
+      },
+      "render_controllers": [
+        "controller.render.soul_projectile"
+      ]
+    }
+  }
+}

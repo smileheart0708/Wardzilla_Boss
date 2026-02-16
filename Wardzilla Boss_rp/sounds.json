@@ -1,0 +1,107 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "ptd:wardzilla_tail": {
+        "events": {
+          "ambient": "mob.warden.idle",
+          "death": {
+            "pitch": [
+              0.8,
+              1
+            ],
+            "sound": "mob.warden.dig",
+            "volume": 1
+          },
+          "hurt": {
+            "pitch": [
+              0.8,
+              1
+            ],
+            "sound": "mob.warden.hurt",
+            "volume": 1
+          }
+        },
+        "pitch": [
+          0.8,
+          1.2
+        ],
+        "volume": 1
+      },
+      "ptd:wardzilla_minion": {
+        "events": {
+          "ambient": "mob.warden.idle",
+          "angry": {
+            "pitch": [
+              0.8,
+              1.2
+            ],
+            "sound": "mob.warden.angry",
+            "volume": 10
+          },
+          "attack": {
+            "pitch": 1,
+            "sound": "mob.warden.attack",
+            "volume": 10
+          },
+          "death": {
+            "pitch": [
+              0.8,
+              1
+            ],
+            "sound": "mob.warden.death",
+            "volume": 1
+          },
+          "hurt": {
+            "pitch": [
+              0.8,
+              1
+            ],
+            "sound": "mob.warden.hurt",
+            "volume": 1
+          },
+          "idle": {
+            "pitch": 1,
+            "sound": "mob.warden.idle",
+            "volume": 3
+          },
+          "step": {
+            "pitch": 1,
+            "sound": "mob.warden.step",
+            "volume": 1
+          }
+        },
+        "pitch": [
+          0.8,
+          1.2
+        ],
+        "volume": 1
+      },
+      "ptd:wardzilla": {
+        "events": {
+          "ambient": "mob.warden.idle",
+          "death": {
+            "pitch": [
+              0.8,
+              1
+            ],
+            "sound": "mob.warden.death",
+            "volume": 1
+          },
+          "hurt": {
+            "pitch": [
+              0.8,
+              1
+            ],
+            "sound": "mob.warden.hurt",
+            "volume": 1
+          }
+        },
+        "pitch": [
+          0.8,
+          1.2
+        ],
+        "volume": 1
+      }
+    }
+  }
+}

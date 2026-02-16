@@ -1,0 +1,295 @@
+{
+  "format_version": "1.21.1",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ptd:wardzilla_tail",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "ptd:spawning": {
+          "type": "bool",
+          "client_sync": true,
+          "default": true
+        },
+        "ptd:attacking": {
+          "type": "bool",
+          "client_sync": true,
+          "default": false
+        },
+        "ptd:dead": {
+          "type": "bool",
+          "client_sync": true,
+          "default": false
+        },
+        "ptd:cooldown": {
+          "type": "int",
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            130
+          ]
+        },
+        "ptd:tail_whip_timing": {
+          "type": "int",
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            24
+          ]
+        }
+      }
+    },
+    "component_groups": {
+      "ptd:wardzilla_tail_spawning": {
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": 4.5,
+          "looping": false,
+          "time_down_event": {
+            "event": "ptd:on_spawn",
+            "target": "self"
+          }
+        },
+        "minecraft:collision_box": {
+          "width": 0,
+          "height": 0
+        }
+      },
+      "ptd:wardzilla_tail_active": {
+        "minecraft:behavior.nearest_prioritized_attackable_target": {
+          "priority": 0,
+          "must_see": false,
+          "attack_interval": 1,
+          "reselect_targets": true,
+          "must_see_forget_duration": 5,
+          "entity_types": [
+            {
+              "priority": 0,
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "max_dist": 128
+            },
+            {
+              "priority": 1,
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "irongolem"
+                  }
+                ]
+              },
+              "max_dist": 128
+            },
+            {
+              "priority": 1,
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "snowgolem"
+                  }
+                ]
+              },
+              "max_dist": 128
+            },
+            {
+              "priority": 2,
+              "filters": {
+                "any_of": [
+                  {
+                    "all_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "monster"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "operator": "!=",
+                        "value": "wardzilla"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 128
+            }
+          ]
+        },
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "projectile",
+              "deals_damage": false
+            },
+            {
+              "on_damage": {
+                "filters": {
+                  "test": "actor_health",
+                  "subject": "self",
+                  "operator": "<=",
+                  "value": 10
+                }
+              },
+              "deals_damage": false
+            }
+          ]
+        },
+        "minecraft:collision_box": {
+          "width": 2.1,
+          "height": 6.2
+        }
+      },
+      "ptd:wardzilla_tail_dead": {
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false
+            }
+          ]
+        }
+      },
+      "ptd:wardzilla_tail_despawn": {
+        "minecraft:instant_despawn": {
+          "remove_child_entities": false
+        }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "ptd:wardzilla_tail_spawning"
+          ]
+        }
+      },
+      "ptd:on_spawn": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ptd:wardzilla_tail_spawning"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ptd:wardzilla_tail_active"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "ptd:spawning": false
+            }
+          }
+        ]
+      },
+      "ptd:phase2": {
+        "sequence": [
+          {
+            "set_property": {
+              "ptd:dead": true
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ptd:wardzilla_tail_dead"
+              ]
+            }
+          }
+        ]
+      },
+      "ptd:despawn": {
+        "add": {
+          "component_groups": [
+            "ptd:wardzilla_tail_despawn"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:type_family": {
+        "family": [
+          "wardzilla",
+          "wardzilla_tail",
+          "mob",
+          "monster"
+        ]
+      },
+      "minecraft:health": {
+        "value": 1400,
+        "max": 1400
+      },
+      "minecraft:boss": {
+        "hud_range": 64,
+        "name": "Wardzilla Tail",
+        "should_darken_sky": false
+      },
+      "minecraft:jump.static": {},
+      "minecraft:movement": {
+        "max": 0
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "avoid_damage_blocks": true,
+        "can_pass_doors": true,
+        "can_jump": true,
+        "is_amphibious": true
+      },
+      "minecraft:behavior.melee_box_attack": {
+        "priority": 2,
+        "can_spread_on_fire": true,
+        "cooldown_time": 9999999999
+      },
+      "minecraft:attack": {
+        "damage": 0
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 3
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:follow_range": {
+        "value": 256,
+        "max": 512
+      },
+      "minecraft:persistent": {},
+      "minecraft:tick_world": {
+        "never_despawn": true,
+        "radius": 2
+      },
+      "minecraft:physics": {},
+      "minecraft:conditional_bandwidth_optimization": {}
+    }
+  }
+}

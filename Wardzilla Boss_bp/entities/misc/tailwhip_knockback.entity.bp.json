@@ -1,0 +1,78 @@
+{
+  "format_version": "1.20.41",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ptd:tailwhip_knockback",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "ptd:despawn": {
+        "minecraft:instant_despawn": {
+          "remove_child_entities": false
+        }
+      }
+    },
+    "events": {
+      "ptd:despawn": {
+        "add": {
+          "component_groups": [
+            "ptd:despawn"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "tailwhip_knockback"
+        ]
+      },
+      "minecraft:health": {
+        "value": 10,
+        "max": 10
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": false
+          }
+        ]
+      },
+      "minecraft:behavior.knockback_roar": {
+        "priority": 0,
+        "attack_time": 0.05,
+        "cooldown_time": 10,
+        "duration": 0.1,
+        "knockback_damage": 16,
+        "knockback_horizontal_strength": 6,
+        "knockback_range": 8,
+        "knockback_vertical_strength": 4,
+        "knockback_height_cap": 32,
+        "damage_filters": {
+          "none_of": [
+            {
+              "test": "is_family",
+              "subject": "other",
+              "value": "wardzilla"
+            }
+          ]
+        },
+        "knockback_filters": {
+          "none_of": [
+            {
+              "test": "is_family",
+              "subject": "other",
+              "value": "wardzilla"
+            }
+          ]
+        },
+        "on_roar_end": {
+          "event": "ptd:despawn",
+          "target": "self"
+        }
+      }
+    }
+  }
+}

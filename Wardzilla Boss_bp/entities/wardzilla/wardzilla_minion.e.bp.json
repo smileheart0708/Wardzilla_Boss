@@ -1,0 +1,179 @@
+{
+  "format_version": "1.20.41",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ptd:wardzilla_minion",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "component_groups": {},
+    "events": {},
+    "components": {
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:type_family": {
+        "family": [
+          "wardzilla",
+          "wardzilla_minion",
+          "mob",
+          "monster"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.7,
+        "height": 1.9
+      },
+      "minecraft:health": {
+        "value": 4,
+        "max": 4
+      },
+      "minecraft:jump.static": {},
+      "minecraft:movement": {
+        "max": 0.35
+      },
+      "minecraft:is_baby": {},
+      "minecraft:angry": {
+        "broadcast_anger": false,
+        "broadcast_range": 20,
+        "broadcast_targets": [
+          "wardzilla_minion"
+        ],
+        "angry_sound": "mob.warden.angry",
+        "broadcast_anger_on_attack": false,
+        "broadcast_anger_on_being_attacked": false,
+        "duration": 25,
+        "duration_delta": 0
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "avoid_damage_blocks": true,
+        "can_pass_doors": true,
+        "can_jump": true,
+        "is_amphibious": true
+      },
+      "minecraft:behavior.melee_box_attack": {
+        "priority": 2,
+        "can_spread_on_fire": true,
+        "horizontal_reach": 0.5
+      },
+      "minecraft:attack": {
+        "damage": 8
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "wardzilla"
+              }
+            },
+            "deals_damage": false
+          },
+          {
+            "cause": "fall",
+            "deals_damage": false
+          }
+        ]
+      },
+      "minecraft:behavior.nearest_prioritized_attackable_target": {
+        "priority": 0,
+        "must_see": false,
+        "attack_interval": 1,
+        "reselect_targets": true,
+        "must_see_forget_duration": 5,
+        "entity_types": [
+          {
+            "priority": 0,
+            "filters": {
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                }
+              ]
+            },
+            "max_dist": 128
+          },
+          {
+            "priority": 1,
+            "filters": {
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "irongolem"
+                }
+              ]
+            },
+            "max_dist": 128
+          },
+          {
+            "priority": 1,
+            "filters": {
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "snowgolem"
+                }
+              ]
+            },
+            "max_dist": 128
+          },
+          {
+            "priority": 2,
+            "filters": {
+              "any_of": [
+                {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "monster"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "operator": "!=",
+                      "value": "wardzilla"
+                    }
+                  ]
+                }
+              ]
+            },
+            "max_dist": 128
+          }
+        ]
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 3
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 4
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 3
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:follow_range": {
+        "value": 256,
+        "max": 512
+      },
+      "minecraft:persistent": {},
+      "minecraft:tick_world": {
+        "never_despawn": true,
+        "radius": 2
+      },
+      "minecraft:physics": {},
+      "minecraft:conditional_bandwidth_optimization": {}
+    }
+  }
+}

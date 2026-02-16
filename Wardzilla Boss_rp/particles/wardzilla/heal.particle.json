@@ -1,0 +1,82 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "ptd:heal",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/particle/wardzilla/wz_heal"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_steady": {
+        "spawn_rate": "math.random(30,60)",
+        "max_particles": 10000
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 1.5
+      },
+      "minecraft:emitter_shape_box": {
+        "offset": [
+          0,
+          2,
+          0
+        ],
+        "half_dimensions": [
+          0.3,
+          3,
+          0.3
+        ],
+        "surface_only": true,
+        "direction": [
+          "math.random(-1,1)",
+          "math.random(-0.25,1.5)",
+          "math.random(-1,1)"
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.5,1.5)"
+      },
+      "minecraft:particle_initial_speed": "math.random(25,5)",
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          "math.random(5,15)",
+          0
+        ],
+        "linear_drag_coefficient": "math.random(4,6)"
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "variable.particle_lifetime/variable.particle_age/2",
+          "variable.particle_lifetime/variable.particle_age/2"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 16,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            16,
+            16
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "interpolant": "v.particle_age / v.particle_lifetime",
+          "gradient": {
+            "0.0": "#00FFFFFF",
+            "0.2": "#00FFFFFF",
+            "0.26": "#EDFFFFFF",
+            "0.89": "#F200FFFE",
+            "1.0": "#1A00FFFF"
+          }
+        }
+      }
+    }
+  }
+}

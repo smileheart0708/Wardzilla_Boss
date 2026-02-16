@@ -1,0 +1,147 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.soul",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 5,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "locators": {
+            "trail": [
+              0,
+              8,
+              21
+            ]
+          }
+        },
+        {
+          "name": "soul",
+          "parent": "root",
+          "pivot": [
+            0,
+            8,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                0,
+                -8
+              ],
+              "size": [
+                16,
+                16,
+                16
+              ],
+              "inflate": -0.3,
+              "uv": [
+                0,
+                40
+              ]
+            }
+          ]
+        },
+        {
+          "name": "flames",
+          "parent": "soul",
+          "pivot": [
+            0,
+            8,
+            6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -10,
+                -2,
+                -2
+              ],
+              "size": [
+                20,
+                20,
+                20
+              ],
+              "inflate": 0.4,
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "flames_2",
+          "parent": "flames",
+          "pivot": [
+            0,
+            8,
+            15
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -10,
+                -2,
+                5
+              ],
+              "size": [
+                20,
+                20,
+                20
+              ],
+              "inflate": -0.5,
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hitbox",
+          "parent": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7,
+                1,
+                -7
+              ],
+              "size": [
+                14,
+                14,
+                14
+              ],
+              "uv": [
+                -3,
+                -3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

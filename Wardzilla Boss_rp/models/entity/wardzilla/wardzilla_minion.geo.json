@@ -1,0 +1,251 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.wardzilla_minion",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0,
+            8,
+            0.5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6,
+                8,
+                -3
+              ],
+              "size": [
+                12,
+                13,
+                7
+              ],
+              "uv": [
+                80,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "torso",
+          "pivot": [
+            0,
+            21,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                21,
+                -4
+              ],
+              "size": [
+                10,
+                10,
+                8
+              ],
+              "uv": [
+                80,
+                20
+              ]
+            },
+            {
+              "origin": [
+                5,
+                27,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                0
+              ],
+              "uv": [
+                80,
+                69
+              ]
+            },
+            {
+              "origin": [
+                -15,
+                27,
+                0
+              ],
+              "size": [
+                10,
+                10,
+                0
+              ],
+              "uv": [
+                80,
+                59
+              ]
+            }
+          ]
+        },
+        {
+          "name": "left_leg",
+          "parent": "torso",
+          "pivot": [
+            3,
+            8,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1,
+                0,
+                -2
+              ],
+              "size": [
+                4,
+                8,
+                4
+              ],
+              "uv": [
+                64,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "left_arm",
+          "parent": "torso",
+          "pivot": [
+            6,
+            19,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                6,
+                4,
+                -2
+              ],
+              "size": [
+                4,
+                17,
+                4
+              ],
+              "uv": [
+                80,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "name": "right_arm",
+          "parent": "torso",
+          "pivot": [
+            -6,
+            19,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -10,
+                4,
+                -2
+              ],
+              "size": [
+                4,
+                17,
+                4
+              ],
+              "uv": [
+                80,
+                38
+              ],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "right_leg",
+          "parent": "torso",
+          "pivot": [
+            -3,
+            8,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                0,
+                -2
+              ],
+              "size": [
+                4,
+                8,
+                4
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hitbox",
+          "parent": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                0,
+                -8
+              ],
+              "size": [
+                16,
+                37,
+                16
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
