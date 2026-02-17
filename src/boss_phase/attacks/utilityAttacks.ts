@@ -7,6 +7,9 @@ import {
 import type { Vector3 } from "@minecraft/server";
 import {
   LARGE_KNOCKBACK_IMMUNE_TYPES,
+  MINION_SPAWN_MAX_COUNT,
+  MINION_SPAWN_MAX_DISTANCE,
+  MINION_SPAWN_HEAL_AMOUNT,
   PLAYER_EXCLUDE_GAMEMODES,
   TARGET_EXCLUDE_TYPES,
 } from "../bossConstants";
@@ -185,6 +188,21 @@ export function handleUtilityAttackCategory(
   } else if (attack === "invulnerable") {
     // === 无敌召唤攻击 ===
     // 持续90tick，期间Boss进入无敌状态并召唤小兵回血
+    // 前置条件：32格内小怪数量不超过16个
+
+    const nearbyMinionCount = wardzilla.dimension.getEntities({
+      location: wardzilla.location,
+      maxDistance: MINION_SPAWN_MAX_DISTANCE,
+      type: "ptd:wardzilla_minion",
+    }).length;
+
+    if (nearbyMinionCount >= MINION_SPAWN_MAX_COUNT) {
+      wardzilla.setProperty("ptd:attack_timer", 0);
+      wardzilla.setProperty("ptd:switch_attack", true);
+      wardzilla.triggerEvent("ptd:melee");
+      return true;
+    }
+
     let invulnerable = system.runInterval(() => {
       attackTimer = Math.min(attackTimer + 1, 90);
       wardzilla.setProperty("ptd:attack_timer", attackTimer);
@@ -216,11 +234,10 @@ export function handleUtilityAttackCategory(
           case 50:
           case 55:
           case 60:
-            // 每隔5tick召唤一个小兵并恢复15点生命值
             summonMinion(wardzilla, wardzillaLocation);
             wardzilla
               .getComponent(EntityComponentTypes.Health)
-              ?.setCurrentValue(wardzillaHealth + 15);
+              ?.setCurrentValue(wardzillaHealth + MINION_SPAWN_HEAL_AMOUNT);
             break;
           case 65:
             // 移除无敌状态

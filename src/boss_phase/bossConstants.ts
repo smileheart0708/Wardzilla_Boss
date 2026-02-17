@@ -27,3 +27,7 @@ export const LARGE_KNOCKBACK_IMMUNE_TYPES: string[] = [
 ];
 
 export const BOSS_DEATH_HEALTH_THRESHOLD = 100;
+
+export const MINION_SPAWN_MAX_DISTANCE = 32;
+export const MINION_SPAWN_MAX_COUNT = 16;
+export const MINION_SPAWN_HEAL_AMOUNT = 10;
