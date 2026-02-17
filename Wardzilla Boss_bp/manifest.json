@@ -11,8 +11,8 @@
     "uuid": "8c975f13-2c30-49e8-8844-8fc03ff4d988",
     "version": [
       1,
-      0,
-      1
+      2,
+      0
     ]
   },
   "modules": [
@@ -22,8 +22,8 @@
       "entry": "scripts/ptd/wardzilla/main.js",
       "version": [
         1,
-        0,
-        1
+        2,
+        0
       ]
     },
     {
@@ -31,8 +31,8 @@
       "uuid": "88c78ebf-5ffe-4d54-bd59-7b4560c4edc6",
       "version": [
         1,
-        0,
-        1
+        2,
+        0
       ]
     }
   ],
@@ -41,8 +41,8 @@
       "uuid": "23a7bf20-2a6a-408f-ab66-9e133c396486",
       "version": [
         1,
-        0,
-        1
+        2,
+        0
       ]
     },
     {
