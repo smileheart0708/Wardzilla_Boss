@@ -180,7 +180,7 @@
                   }
                 ]
               },
-              "max_dist": 128
+              "max_dist": 64
             },
             {
               "priority": 1,
@@ -193,7 +193,7 @@
                   }
                 ]
               },
-              "max_dist": 128
+              "max_dist": 64
             },
             {
               "priority": 1,
@@ -206,7 +206,7 @@
                   }
                 ]
               },
-              "max_dist": 128
+              "max_dist": 64
             },
             {
               "priority": 2,
@@ -229,7 +229,7 @@
                   }
                 ]
               },
-              "max_dist": 128
+              "max_dist": 64
             }
           ]
         }
