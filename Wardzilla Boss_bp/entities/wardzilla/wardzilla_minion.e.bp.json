@@ -164,8 +164,7 @@
         "is_pushable_by_piston": true
       },
       "minecraft:follow_range": {
-        "value": 256,
-        "max": 512
+        "value": 64
       },
       "minecraft:persistent": {},
       "minecraft:tick_world": {
