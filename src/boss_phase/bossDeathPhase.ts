@@ -1,8 +1,4 @@
-import {
-  Entity,
-  EntityDamageCause,
-  ItemStack,
-} from "@minecraft/server";
+import { Entity, EntityDamageCause, ItemStack } from "@minecraft/server";
 import type { Vector3 } from "@minecraft/server";
 
 export function handleBossDeathSequence(

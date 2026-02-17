@@ -39,7 +39,11 @@ export function applyAttackRangeSelection(
     wardzilla.setProperty("ptd:switch_attack", false);
   }
 
-  if (distanceSquared >= 16 && distanceSquared <= 144 && switchAttack === true) {
+  if (
+    distanceSquared >= 16 &&
+    distanceSquared <= 144 &&
+    switchAttack === true
+  ) {
     wardzilla.triggerEvent("ptd:medium_range");
     wardzilla.setProperty("ptd:switch_attack", false);
   }

@@ -42,4 +42,3 @@ export function selectTailTarget(
     excludeTypes: COMMON_EXCLUDE_TYPES,
   })[0];
 }
-

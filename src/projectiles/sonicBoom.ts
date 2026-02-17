@@ -1,9 +1,9 @@
 /**
  * Wardzilla Boss - 音爆攻击系统
- * 
+ *
  * 职责：
  * 当 ptd:sonic_boom 实体存在时，对周围实体造成音爆伤害
- * 
+ *
  * 音爆效果：
  * - 生成视觉粒子效果
  * - 对不同类型实体造成不同伤害
@@ -14,25 +14,28 @@ import { Entity, EntityDamageCause } from "@minecraft/server";
 
 /**
  * 音爆攻击效果处理
- * 
+ *
  * 攻击逻辑：
  * 1. 生成音爆粒子效果
  * 2. 获取附近实体和掉落物
  * 3. 找到最近的 Wardzilla 本体作为伤害来源
  * 4. 对范围内实体造成差异化伤害
- * 
+ *
  * 伤害分级：
  * - 监守者（Warden）：150 伤害 + 击退
  * - 铁傀儡/劫掠兽/末影龙：50 伤害 + 击退
  * - 其他实体：20 伤害 + 击退
- * 
+ *
  * @param sonicBoom - 音爆投射物实体
  */
 export function sonicBoom(sonicBoom: Entity): void {
   const sonicBoomLocation = sonicBoom.location;
 
   // 生成音爆粒子效果
-  sonicBoom.dimension.spawnParticle("ptd:wardzilla_sonicboom", sonicBoomLocation);
+  sonicBoom.dimension.spawnParticle(
+    "ptd:wardzilla_sonicboom",
+    sonicBoomLocation,
+  );
   sonicBoom.dimension.spawnParticle("ptd:sonicboom_soul", sonicBoomLocation);
 
   // 获取范围内受影响的实体（排除 Wardzilla 和非活动实体）
@@ -69,7 +72,7 @@ export function sonicBoom(sonicBoom: Entity): void {
 
   /**
    * 三重循环执行伤害逻辑
-   * 
+   *
    * 注意：当前实现中循环变量 dx/dy/dz 未在内部使用
    * 实际效果等效于执行一次 forEach
    * 这可能是为了确保效果在多 tick 内持续，或保留扩展空间

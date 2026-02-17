@@ -48,7 +48,8 @@ export function executeShockwave(
         VERTICAL_STRENGTH_MIN;
 
       const randomOffset =
-        Math.random() * (RANDOM_OFFSET_MAX - RANDOM_OFFSET_MIN) + RANDOM_OFFSET_MIN;
+        Math.random() * (RANDOM_OFFSET_MAX - RANDOM_OFFSET_MIN) +
+        RANDOM_OFFSET_MIN;
 
       const impulse = {
         x: (dx / distance) * horizontalStrength + randomOffset,
@@ -74,4 +75,3 @@ export function executeShockwave(
       }
     });
 }
-

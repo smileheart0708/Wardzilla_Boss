@@ -1,10 +1,7 @@
 import { Entity, EntityComponentTypes } from "@minecraft/server";
 import { attackTypeHandler } from "./bossAttackHandler";
 import { handleBossDeathSequence } from "./bossDeathPhase";
-import {
-  applyAttackRangeSelection,
-  selectBossTarget,
-} from "./bossTargeting";
+import { applyAttackRangeSelection, selectBossTarget } from "./bossTargeting";
 import { calculateDistanceSquared } from "./bossUtils";
 
 export { calculateDistance } from "./bossUtils";
@@ -14,7 +11,8 @@ export function wardzillaMechanics(wardzilla: Entity): void {
   const deathTimer = wardzilla.getProperty("ptd:death_timer") as number;
   const isSpawning = wardzilla.getProperty("ptd:spawning") as boolean;
   const isDead = wardzilla.getProperty("ptd:dead") as boolean;
-  const health = wardzilla.getComponent(EntityComponentTypes.Health)?.currentValue ?? 0;
+  const health =
+    wardzilla.getComponent(EntityComponentTypes.Health)?.currentValue ?? 0;
   const wardzillaLocation = wardzilla.location;
 
   if (health <= 100) {
@@ -52,7 +50,10 @@ export function wardzillaMechanics(wardzilla: Entity): void {
     return;
   }
 
-  const distanceSquared = calculateDistanceSquared(wardzillaLocation, target.location);
+  const distanceSquared = calculateDistanceSquared(
+    wardzillaLocation,
+    target.location,
+  );
   applyAttackRangeSelection(wardzilla, distanceSquared, switchAttack);
   attackTypeHandler(wardzilla, target, attack);
 }

@@ -33,4 +33,3 @@ export function handleWardenSpawnReplacement(warden: Entity): void {
     system.clearRun(despawnRunId);
   }, TAIL_DESPAWN_DELAY);
 }
-

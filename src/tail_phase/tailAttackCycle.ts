@@ -1,9 +1,6 @@
 import { Entity } from "@minecraft/server";
 import type { Vector3 } from "@minecraft/server";
-import {
-  TAIL_COOLDOWN_MAX,
-  TAIL_WHIP_TIMING_MAX,
-} from "./tailConstants";
+import { TAIL_COOLDOWN_MAX, TAIL_WHIP_TIMING_MAX } from "./tailConstants";
 import { executeShockwave } from "./tailShockwave";
 
 export function executeTailWhipAttack(

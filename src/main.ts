@@ -1,6 +1,6 @@
 /**
  * Wardzilla Boss - 主入口文件
- * 
+ *
  * 职责：
  * 1. 订阅 Minecraft 世界事件（实体生成、伤害、爆炸等）
  * 2. 延迟启动 tick 循环，遍历所有维度的实体并分发到对应处理函数
@@ -8,10 +8,7 @@
  */
 
 import { Entity, system, world } from "@minecraft/server";
-import {
-  spawningMechanics,
-  wardzillaTailMechanics,
-} from "./tail_phase/tail";
+import { spawningMechanics, wardzillaTailMechanics } from "./tail_phase/tail";
 import { wardzillaMechanics } from "./boss_phase/boss";
 import {
   projectileExplosion,
@@ -24,7 +21,7 @@ import { onConsume } from "./items/onConsume";
 
 /**
  * 实体生成事件订阅
- * 
+ *
  * 当 ptd:soul（灵魂投射物）生成时，将其 ID 注册到追踪 Map 中
  * 初始追踪时间为 10 tick，用于引导投射物追踪目标
  */
@@ -40,7 +37,7 @@ world.afterEvents.entitySpawn.subscribe((data) => {
 
 /**
  * 实体加载事件订阅
- * 
+ *
  * 当 ptd:wardzilla 从区块加载时（如玩家靠近），重置其状态：
  * - 攻击计时器归零
  * - 启用攻击切换标志
@@ -59,7 +56,7 @@ world.afterEvents.entityLoad.subscribe((data) => {
 
 /**
  * 爆炸事件订阅
- * 
+ *
  * 处理投射物爆炸的后续效果（如 Charged Shot 的范围效果）
  */
 world.afterEvents.explosion.subscribe((data) => {
@@ -69,7 +66,7 @@ world.afterEvents.explosion.subscribe((data) => {
 
 /**
  * 实体受伤事件订阅
- * 
+ *
  * 当投射物击中目标时触发，处理命中效果
  * 参数说明：
  * - source: 发射投射物的实体
@@ -86,7 +83,7 @@ world.afterEvents.entityHurt.subscribe((data) => {
 
 /**
  * 物品使用完成事件订阅
- * 
+ *
  * 处理自定义物品（如 Wardzilla Heart）的使用效果
  */
 world.afterEvents.itemCompleteUse.subscribe((data) => {
@@ -97,7 +94,7 @@ world.afterEvents.itemCompleteUse.subscribe((data) => {
 
 /**
  * 数据驱动实体事件触发订阅
- * 
+ *
  * 监听 Warden 的 spawn_emerging 事件（从地下钻出）
  * 以 25% 概率将 Warden 替换为 Wardzilla Tail（Boss 第一阶段）
  */
@@ -112,7 +109,7 @@ world.afterEvents.dataDrivenEntityTrigger.subscribe((data) => {
 
 /**
  * 延迟启动 tick 循环
- * 
+ *
  * 延迟 200 tick（10秒）后启动，避免世界加载时的性能问题
  * 每个游戏 tick 遍历三个维度的所有实体，根据类型分发到对应处理函数
  */
@@ -146,7 +143,7 @@ system.runTimeout(() => {
 
 /**
  * 实体特性分发函数
- * 
+ *
  * 根据实体类型 ID 调用对应的处理函数：
  * - ptd:wardzilla_tail: Boss 第一阶段（尾巴）逻辑
  * - ptd:wardzilla: Boss 第二阶段（本体）逻辑

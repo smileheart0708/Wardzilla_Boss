@@ -61,4 +61,3 @@ export const HEAVY_SHOCKWAVE_TARGET_TYPES: string[] = [
   "minecraft:warden",
   "minecraft:ender_dragon",
 ];
-
