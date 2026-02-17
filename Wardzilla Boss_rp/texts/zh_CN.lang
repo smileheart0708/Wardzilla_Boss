@@ -1,0 +1,14 @@
+pack.name=幽匿斯拉 Boss RP
+pack.description=幽匿斯拉 by Peach Tree
+
+entity.ptd:wardzilla.name=幽匿斯拉
+entity.ptd:wardzilla_tail.name=幽匿斯拉
+entity.ptd:wardzilla_minion.name=幽匿斯拉
+entity.ptd:soul.name=幽匿斯拉
+entity.ptd:chargeshot.name=幽匿斯拉
+entity.ptd:tailwhip_knockback.name=幽匿斯拉
+
+item.spawn_egg.entity.ptd:wardzilla.name=生成 §b幽匿斯拉
+item.spawn_egg.entity.ptd:wardzilla_tail.name=生成 §b幽匿斯拉 尾巴
+item.spawn_egg.entity.ptd:wardzilla_minion.name=生成 §b幽匿斯拉 仆从
+item.ptd:wardzilla_heart=§5幽匿斯拉之心§r
