@@ -1,6 +1,35 @@
 import { Entity, EntityDamageCause, ItemStack } from "@minecraft/server";
 import type { Vector3 } from "@minecraft/server";
 
+function randomInt(min: number, max: number): number {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function dropContinuousLoot(wardzilla: Entity, dropLocation: Vector3): void {
+  if (Math.random() < 0.3) {
+    wardzilla.dimension.spawnItem(
+      new ItemStack("minecraft:echo_shard", 1),
+      dropLocation,
+    );
+  }
+
+  if (Math.random() < 0.5) {
+    wardzilla.dimension.spawnItem(new ItemStack("minecraft:bone", 1), dropLocation);
+  }
+
+  if (Math.random() < 0.2) {
+    wardzilla.dimension.spawnItem(
+      new ItemStack("minecraft:bone_meal", 1),
+      dropLocation,
+    );
+  }
+
+  wardzilla.dimension.spawnItem(
+    new ItemStack("minecraft:rotten_flesh", 1),
+    dropLocation,
+  );
+}
+
 export function handleBossDeathSequence(
   wardzilla: Entity,
   currentDeathTimer: number,
@@ -26,14 +55,7 @@ export function handleBossDeathSequence(
       wardzilla.dimension.spawnEntity("minecraft:xp_orb", rewardDropLocation);
     }
 
-    wardzilla.dimension.spawnItem(
-      new ItemStack("minecraft:netherite_scrap", 1),
-      rewardDropLocation,
-    );
-    wardzilla.dimension.spawnItem(
-      new ItemStack("minecraft:echo_shard", 1),
-      rewardDropLocation,
-    );
+    dropContinuousLoot(wardzilla, rewardDropLocation);
   }
 
   switch (deathTimer) {
@@ -54,7 +76,7 @@ export function handleBossDeathSequence(
 
     case 360:
       wardzilla.dimension.spawnItem(
-        new ItemStack("minecraft:sculk_catalyst", 8),
+        new ItemStack("minecraft:sculk_catalyst", randomInt(4, 8)),
         wardzillaLocation,
       );
       wardzilla.dimension.spawnItem(
