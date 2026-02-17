@@ -1,2 +1,14 @@
 pack.name=Wardzilla Boss BP
-pack.description=Wardzilla Boss by Peach Tree
+pack.description=A powerful two-phase boss addon. Phase 1 is the Wardzilla Tail, and upon defeat, the main body emerges. Features diverse attacks: melee swipes, tail whip shockwave, atomic breath, soul projectiles, charged shots, war cry, and sonic boom. Can enter invulnerable state to summon minions and heal. Drops the Wardzilla Heart and other rare loot upon defeat.
+
+entity.ptd:wardzilla.name=Wardzilla
+entity.ptd:wardzilla_tail.name=Wardzilla Tail
+entity.ptd:wardzilla_minion.name=Wardzilla Minion
+entity.ptd:soul.name=Soul Projectile
+entity.ptd:chargeshot.name=Charged Shot
+entity.ptd:tailwhip_knockback.name=Tail Whip Shockwave
+
+item.spawn_egg.entity.ptd:wardzilla.name=§bWardzilla§r Spawn Egg
+item.spawn_egg.entity.ptd:wardzilla_tail.name=§bWardzilla Tail§r Spawn Egg
+item.spawn_egg.entity.ptd:wardzilla_minion.name=§bWardzilla Minion§r Spawn Egg
+item.ptd:wardzilla_heart=§5Wardzilla Heart§r

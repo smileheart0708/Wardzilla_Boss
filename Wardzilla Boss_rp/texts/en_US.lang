@@ -1,14 +1,14 @@
 pack.name=Wardzilla Boss RP
-pack.description=Wardzilla Boss by Peach Tree
+pack.description=Visual resources for the Wardzilla boss, including entity models, textures, particle effects, and sounds.
 
 entity.ptd:wardzilla.name=Wardzilla
-entity.ptd:wardzilla_tail.name=Wardzilla
-entity.ptd:wardzilla_minion.name=Wardzilla
-entity.ptd:soul.name=Wardzilla
-entity.ptd:chargeshot.name=Wardzilla
-entity.ptd:tailwhip_knockback.name=Wardzilla
+entity.ptd:wardzilla_tail.name=Wardzilla Tail
+entity.ptd:wardzilla_minion.name=Wardzilla Minion
+entity.ptd:soul.name=Soul Projectile
+entity.ptd:chargeshot.name=Charged Shot
+entity.ptd:tailwhip_knockback.name=Tail Whip Shockwave
 
-item.spawn_egg.entity.ptd:wardzilla.name=Spawn §bWardzilla
-item.spawn_egg.entity.ptd:wardzilla_tail.name=Spawn §bWardzilla Tail
-item.spawn_egg.entity.ptd:wardzilla_minion.name=Spawn §bWardzilla Minion
+item.spawn_egg.entity.ptd:wardzilla.name=§bWardzilla§r Spawn Egg
+item.spawn_egg.entity.ptd:wardzilla_tail.name=§bWardzilla Tail§r Spawn Egg
+item.spawn_egg.entity.ptd:wardzilla_minion.name=§bWardzilla Minion§r Spawn Egg
 item.ptd:wardzilla_heart=§5Wardzilla Heart§r

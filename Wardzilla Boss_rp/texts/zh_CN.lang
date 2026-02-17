@@ -1,14 +1,14 @@
-pack.name=幽匿斯拉 Boss RP
-pack.description=幽匿斯拉 by Peach Tree
+pack.name=幽匿斯拉资源包
+pack.description=幽匿斯拉Boss的视觉资源包，包含实体模型、纹理、粒子效果和音效。
 
 entity.ptd:wardzilla.name=幽匿斯拉
-entity.ptd:wardzilla_tail.name=幽匿斯拉
-entity.ptd:wardzilla_minion.name=幽匿斯拉
-entity.ptd:soul.name=幽匿斯拉
-entity.ptd:chargeshot.name=幽匿斯拉
-entity.ptd:tailwhip_knockback.name=幽匿斯拉
+entity.ptd:wardzilla_tail.name=幽匿斯拉之尾
+entity.ptd:wardzilla_minion.name=幽匿斯拉仆从
+entity.ptd:soul.name=追踪灵魂
+entity.ptd:chargeshot.name=蓄力弹
+entity.ptd:tailwhip_knockback.name=尾鞭冲击波
 
-item.spawn_egg.entity.ptd:wardzilla.name=生成 §b幽匿斯拉
-item.spawn_egg.entity.ptd:wardzilla_tail.name=生成 §b幽匿斯拉 尾巴
-item.spawn_egg.entity.ptd:wardzilla_minion.name=生成 §b幽匿斯拉 仆从
-item.ptd:wardzilla_heart=§5幽匿斯拉之心§r
+item.spawn_egg.entity.ptd:wardzilla.name=§b幽匿斯拉§r 生成蛋
+item.spawn_egg.entity.ptd:wardzilla_tail.name=§b幽匿斯拉之尾§r 生成蛋
+item.spawn_egg.entity.ptd:wardzilla_minion.name=§b幽匿斯拉仆从§r 生成蛋
+item.ptd:wardzilla_heart=§5幽匿斯拉之心

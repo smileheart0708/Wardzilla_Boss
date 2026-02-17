@@ -1,0 +1,14 @@
+pack.name=幽匿斯拉行为包
+pack.description=一个强大的双阶段Boss Addon。第一阶段为幽匿斯拉的尾巴，击败后本体将破土而出。Boss拥有多种攻击方式：近战挥击、尾鞭冲击波、原子吐息、灵魂追踪弹、蓄力射击、战争咆哮和音爆攻击，还能进入无敌状态召唤仆从并恢复生命值。击败Boss可获得幽匿斯拉之心等稀有战利品。
+
+entity.ptd:wardzilla.name=幽匿斯拉
+entity.ptd:wardzilla_tail.name=幽匿斯拉之尾
+entity.ptd:wardzilla_minion.name=幽匿斯拉仆从
+entity.ptd:soul.name=追踪灵魂
+entity.ptd:chargeshot.name=蓄力弹
+entity.ptd:tailwhip_knockback.name=尾鞭冲击波
+
+item.spawn_egg.entity.ptd:wardzilla.name=§b幽匿斯拉§r 生成蛋
+item.spawn_egg.entity.ptd:wardzilla_tail.name=§b幽匿斯拉之尾§r 生成蛋
+item.spawn_egg.entity.ptd:wardzilla_minion.name=§b幽匿斯拉仆从§r 生成蛋
+item.ptd:wardzilla_heart=§5幽匿斯拉之心§r
