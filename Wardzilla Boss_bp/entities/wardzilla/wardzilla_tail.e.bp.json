@@ -148,7 +148,7 @@
                   "test": "actor_health",
                   "subject": "self",
                   "operator": "<=",
-                  "value": 10
+                  "value": 100
                 }
               },
               "deals_damage": false

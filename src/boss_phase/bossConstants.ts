@@ -25,3 +25,5 @@ export const LARGE_KNOCKBACK_IMMUNE_TYPES: string[] = [
   "minecraft:warden",
   "minecraft:ender_dragon",
 ];
+
+export const BOSS_DEATH_HEALTH_THRESHOLD = 100;

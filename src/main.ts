@@ -11,6 +11,10 @@ import { Entity, system, world } from "@minecraft/server";
 import { spawningMechanics, wardzillaTailMechanics } from "./tail_phase/tail";
 import { wardzillaMechanics } from "./boss_phase/boss";
 import {
+  guardBossDeathSequenceOnHurt,
+  recoverBossUnexpectedDeath,
+} from "./boss_phase/bossLifecycleGuard";
+import {
   projectileExplosion,
   projectileHit,
   soulsTracking,
@@ -18,6 +22,10 @@ import {
 } from "./projectiles/soulProjectile";
 import { sonicBoom } from "./projectiles/sonicBoom";
 import { onConsume } from "./items/onConsume";
+import {
+  guardTailPhaseTransitionOnHurt,
+  recoverTailUnexpectedDeath,
+} from "./tail_phase/tailLifecycleGuard";
 
 /**
  * 实体生成事件订阅
@@ -78,7 +86,22 @@ world.afterEvents.entityHurt.subscribe((data) => {
   const source = data.damageSource.damagingEntity;
   const entityHit = data.hurtEntity;
 
+  // 高伤边界保护：确保 Tail/Boss 能稳定进入阶段/死亡流程
+  guardTailPhaseTransitionOnHurt(entityHit);
+  guardBossDeathSequenceOnHurt(entityHit);
+
   if (source && entityHit) projectileHit(source, projectile, entityHit);
+});
+
+/**
+ * 实体死亡事件订阅
+ *
+ * 处理极端边界：若 Tail/Boss 意外直接死亡，执行兜底恢复逻辑
+ */
+world.afterEvents.entityDie.subscribe((data) => {
+  const deadEntity = data.deadEntity;
+  recoverTailUnexpectedDeath(deadEntity);
+  recoverBossUnexpectedDeath(deadEntity);
 });
 
 /**

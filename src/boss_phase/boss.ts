@@ -1,5 +1,6 @@
 import { Entity, EntityComponentTypes } from "@minecraft/server";
 import { attackTypeHandler } from "./bossAttackHandler";
+import { BOSS_DEATH_HEALTH_THRESHOLD } from "./bossConstants";
 import { handleBossDeathSequence } from "./bossDeathPhase";
 import { applyAttackRangeSelection, selectBossTarget } from "./bossTargeting";
 import { calculateDistanceSquared } from "./bossUtils";
@@ -15,7 +16,7 @@ export function wardzillaMechanics(wardzilla: Entity): void {
     wardzilla.getComponent(EntityComponentTypes.Health)?.currentValue ?? 0;
   const wardzillaLocation = wardzilla.location;
 
-  if (health <= 100) {
+  if (health <= BOSS_DEATH_HEALTH_THRESHOLD) {
     wardzilla.triggerEvent("ptd:dead");
   }
 
