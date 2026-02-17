@@ -10,6 +10,9 @@
     "events": {},
     "components": {
       "minecraft:is_hidden_when_invisible": {},
+      "minecraft:loot": {
+        "table": "loot_tables/wardzilla_minion.loot.json"
+      },
       "minecraft:type_family": {
         "family": [
           "wardzilla",
@@ -25,6 +28,9 @@
       "minecraft:health": {
         "value": 4,
         "max": 4
+      },
+      "minecraft:experience_reward": {
+        "on_death": "query.last_hit_by_player ? 5 : 0"
       },
       "minecraft:jump.static": {},
       "minecraft:movement": {
