@@ -341,7 +341,7 @@
               "test": "actor_health",
               "subject": "self",
               "operator": ">=",
-              "value": 2500
+              "value": 1000
             },
             "randomize": [
               {
@@ -387,7 +387,7 @@
               "test": "actor_health",
               "subject": "self",
               "operator": "<=",
-              "value": 2500
+              "value": 1000
             },
             "randomize": [
               {
@@ -437,7 +437,7 @@
               "test": "actor_health",
               "subject": "self",
               "operator": ">=",
-              "value": 2500
+              "value": 1000
             },
             "randomize": [
               {
@@ -495,7 +495,7 @@
               "test": "actor_health",
               "subject": "self",
               "operator": "<=",
-              "value": 2500
+              "value": 1000
             },
             "randomize": [
               {
@@ -557,7 +557,7 @@
               "test": "actor_health",
               "subject": "self",
               "operator": ">=",
-              "value": 2500
+              "value": 1000
             },
             "randomize": [
               {
@@ -609,7 +609,7 @@
               "test": "actor_health",
               "subject": "self",
               "operator": "<=",
-              "value": 2500
+              "value": 1000
             },
             "randomize": [
               {
@@ -809,12 +809,12 @@
         ]
       },
       "minecraft:health": {
-        "value": 5000,
-        "max": 5000
+        "value": 2000,
+        "max": 2000
       },
       "minecraft:boss": {
         "hud_range": 64,
-        "name": "Wardzilla",
+        "name": "entity.ptd:wardzilla.name",
         "should_darken_sky": false
       },
       "minecraft:fire_immune": {},

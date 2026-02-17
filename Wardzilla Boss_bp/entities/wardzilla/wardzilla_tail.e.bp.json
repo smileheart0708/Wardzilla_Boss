@@ -242,12 +242,12 @@
         ]
       },
       "minecraft:health": {
-        "value": 1400,
-        "max": 1400
+        "value": 500,
+        "max": 500
       },
       "minecraft:boss": {
         "hud_range": 64,
-        "name": "Wardzilla Tail",
+        "name": "entity.ptd:wardzilla_tail.name",
         "should_darken_sky": false
       },
       "minecraft:jump.static": {},
