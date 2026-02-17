@@ -8,7 +8,7 @@ entity.ptd:soul.name=追踪灵魂
 entity.ptd:chargeshot.name=蓄力弹
 entity.ptd:tailwhip_knockback.name=尾鞭冲击波
 
-item.spawn_egg.entity.ptd:wardzilla.name=§b幽匿斯拉§r 生成蛋
-item.spawn_egg.entity.ptd:wardzilla_tail.name=§b幽匿斯拉之尾§r 生成蛋
-item.spawn_egg.entity.ptd:wardzilla_minion.name=§b幽匿斯拉仆从§r 生成蛋
+item.spawn_egg.entity.ptd:wardzilla.name=§b幽匿斯拉§r生成蛋
+item.spawn_egg.entity.ptd:wardzilla_tail.name=§b幽匿斯拉之尾§r生成蛋
+item.spawn_egg.entity.ptd:wardzilla_minion.name=§b幽匿斯拉仆从§r生成蛋
 item.ptd:wardzilla_heart=§5幽匿斯拉之心

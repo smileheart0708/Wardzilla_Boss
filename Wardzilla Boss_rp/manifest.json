@@ -1,11 +1,5 @@
 {
   "format_version": 2,
-  "metadata": {
-    "authors": [
-      "Peach Tree Developmnet, LLC"
-    ],
-    "url": "https://peachtreedevelopment.net"
-  },
   "header": {
     "name": "pack.name",
     "description": "pack.description",
