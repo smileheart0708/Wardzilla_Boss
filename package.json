@@ -1,7 +1,7 @@
 {
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "esbuild src/main.ts --bundle --outfile=\"Wardzilla Boss_bp/scripts/ptd/wardzilla/main.js\" --external:@minecraft/server --external:@minecraft/server-ui --external:@minecraft/server-gametest --format=esm --platform=browser",
+    "build": "esbuild src/main.ts --bundle --minify --legal-comments=none --outfile=\"Wardzilla Boss_bp/scripts/ptd/wardzilla/main.js\" --external:@minecraft/server --external:@minecraft/server-ui --external:@minecraft/server-gametest --format=esm --platform=browser",
     "clean": "rimraf \"Wardzilla Boss_bp/scripts/ptd/wardzilla\"",
     "rebuild": "bun run clean && bun run build"
   },
