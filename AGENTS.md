@@ -11,17 +11,26 @@ Wardzilla_Boss/
 │   ├── boss_phase/                   # Boss main phase mechanics
 │   │   ├── boss.ts                   # Wardzilla main logic entry
 │   │   ├── bossAttackHandler.ts      # Attack type dispatcher
-│   │   ├── bossConstants.ts          # Shared constants (exclude types, etc.)
+│   │   ├── bossAttackSelection.ts    # Weighted attack pool selection
+│   │   ├── bossAttackCooldown.ts     # Attack cooldown state management
+│   │   ├── bossConstants.ts          # Shared constants
 │   │   ├── bossUtils.ts              # Utility functions (distance calc)
 │   │   ├── bossTargeting.ts          # Target selection logic
 │   │   ├── bossDeathPhase.ts         # Death sequence handler
+│   │   ├── bossLifecycleGuard.ts     # Death/phase transition guards
 │   │   └── attacks/                  # Attack implementations
-│   │       ├── bossAttackTypes.ts    # Type definitions
+│   │       ├── bossAttackTypes.ts    # Type definitions (as const pattern)
 │   │       ├── meleeAttacks.ts       # Melee attack patterns
 │   │       ├── rangedAttacks.ts      # Ranged attack patterns
 │   │       └── utilityAttacks.ts     # Utility attack patterns
 │   ├── tail_phase/                   # Phase 1 (tail) mechanics
-│   │   └── tail.ts                   # Wardzilla Tail entity logic
+│   │   ├── tail.ts                   # Wardzilla Tail entity logic
+│   │   ├── tailSpawn.ts              # Warden replacement handler
+│   │   ├── tailTargeting.ts          # Target selection logic
+│   │   ├── tailAttackCycle.ts        # Attack timing and execution
+│   │   ├── tailShockwave.ts          # Shockwave damage/knockback
+│   │   ├── tailConstants.ts          # Tail-specific constants
+│   │   └── tailLifecycleGuard.ts     # Phase transition guards
 │   ├── projectiles/                  # Projectile systems
 │   │   ├── soulProjectile.ts         # Soul tracking projectile
 │   │   ├── sonicBoom.ts              # Sonic boom attack
@@ -50,8 +59,11 @@ Wardzilla_Boss/
 # Type checking (no emit)
 bun run typecheck
 
-# Build with esbuild (bundle + minify)
+# Production build (removes console/debugger)
 bun run build
+
+# Development build (keeps console logs)
+bun run build:dev
 
 # Clean output directory
 bun run clean
@@ -115,10 +127,38 @@ import { COMMON_EXCLUDE_TYPES } from "../bossConstants";
   "noUncheckedIndexedAccess": true,
   "noImplicitOverride": true,
   "noFallthroughCasesInSwitch": true,
+  "noUnusedLocals": true,
+  "noUnusedParameters": true,
   "verbatimModuleSyntax": true,
   "target": "ESNext",
   "module": "Preserve",
   "moduleResolution": "bundler"
+}
+```
+
+### Type-Safe Enum Pattern (bossAttackTypes.ts)
+
+```typescript
+// Use `as const` to create immutable tuple with literal types
+export const BOSS_ATTACK_IDS = [
+  "none",
+  "idle",
+  "swiperight",
+  // ...
+] as const;
+
+// Extract union type from array
+export type BossAttackId = (typeof BOSS_ATTACK_IDS)[number];
+
+// Derive subtypes with Exclude utility
+export type BasicBossAttack = "swiperight" | "swipeleft" | "swipeboth";
+export type NonBasicBossAttack = Exclude<BossAttackId, "none" | BasicBossAttack>;
+
+// Type guard for runtime type narrowing
+export function isSelectableBossAttack(
+  attack: BossAttackProperty,
+): attack is SelectableBossAttack {
+  return attack !== undefined && attack !== "none";
 }
 ```
 
@@ -161,7 +201,8 @@ wardzilla.triggerEvent("ptd:melee");
 ### Constants Pattern
 
 ```typescript
-// Group related constants in bossConstants.ts
+// Group related constants in dedicated files
+// bossConstants.ts / tailConstants.ts
 export const PLAYER_EXCLUDE_GAMEMODES: GameMode[] = [
   GameMode.Creative,
   GameMode.Spectator,
@@ -192,6 +233,29 @@ let interval = system.runInterval(() => {
     system.clearRun(interval);
   }
 });
+
+// Wrap risky operations in try-catch for lifecycle guards
+try {
+  healthComponent.setCurrentValue(floor);
+} catch {
+  // Ignore errors to avoid breaking main event chain
+}
+```
+
+### Runtime State Management (bossAttackCooldown.ts)
+
+```typescript
+// Use Map for entity-scoped runtime state
+const attackStateMap = new Map<string, BossAttackRuntimeState>();
+
+// Always clean up state on entity removal
+export function clearBossAttackRuntimeState(wardzilla: Entity): void {
+  attackStateMap.delete(wardzilla.id);
+}
+
+// Lifecycle: tick -> check -> settle -> clear
+export function tickBossAttackCooldowns(wardzilla: Entity): void;
+export function settleBossAttackLifecycle(wardzilla: Entity, timer: number): void;
 ```
 
 ### Dimension and Entity Queries
@@ -214,11 +278,65 @@ const nearbyEntities = entity.dimension.getEntities({
 });
 ```
 
+### Attack Pattern (meleeAttacks.ts)
+
+```typescript
+// Standard attack interval pattern
+let attackInterval = system.runInterval(() => {
+  // Clamp timer to prevent overflow
+  attackTimer = Math.min(attackTimer + 1, MAX_TICKS);
+  wardzilla.setProperty("ptd:attack_timer", attackTimer);
+
+  // Cleanup on completion
+  if (attackTimer === MAX_TICKS) {
+    wardzilla.setProperty("ptd:attack_timer", 0);
+    wardzilla.setProperty("ptd:switch_attack", true);
+    wardzilla.triggerEvent("ptd:melee");
+    system.clearRun(attackInterval); // Prevent memory leak
+  }
+
+  // Attack frame logic
+  switch (attackTimer) {
+    case DAMAGE_FRAME:
+      // Apply damage only within range
+      break;
+  }
+});
+```
+
+### Vector Mathematics
+
+```typescript
+// Direction vector: from source to target
+const direction = {
+  x: target.x - source.x,
+  y: target.y - source.y,
+  z: target.z - source.z,
+};
+
+// Unit vector (normalize): direction / magnitude
+const magnitude = Math.sqrt(dx ** 2 + dy ** 2 + dz ** 2);
+const unitVector = { x: dx / magnitude, y: dy / magnitude, z: dz / magnitude };
+
+// Velocity: unit vector * speed
+const velocity = {
+  x: unitVector.x * speed,
+  y: unitVector.y * speed,
+  z: unitVector.z * speed,
+};
+
+// Rotation angles
+const yaw = Math.atan2(dz, dx) * (180 / Math.PI) - 90;
+const pitch = Math.atan2(dy, Math.sqrt(dx ** 2 + dz ** 2)) * (-180 / Math.PI);
+```
+
 ## Important Notes
 
 1. **Namespace**: All custom identifiers use `ptd:` prefix (Peach Tree Development)
-2. **Phase System**: Boss has two phases - Tail phase (`ptd:wardzilla_tail`) and Main phase (`ptd:wardzilla`)
+2. **Phase System**: Boss has two phases - Tail (`ptd:wardzilla_tail`) and Main (`ptd:wardzilla`)
 3. **Property-based State**: Entity state managed via properties, not scoreboards
-4. **Attack Handler Pattern**: Attacks are dispatched via `attackTypeHandler()` to category handlers
-5. **Interval Cleanup**: Always use `system.clearRun()` to prevent memory leaks
-6. **Chinese Comments**: Code comments are written in Chinese
+4. **Attack Selection**: Weighted random selection from pools based on distance and health
+5. **Cooldown System**: Non-basic attacks have cooldowns managed via Map, basic attacks have none
+6. **Lifecycle Guards**: Prevent race conditions during phase transitions and death sequences
+7. **Interval Cleanup**: ALWAYS use `system.clearRun()` to prevent memory leaks
+8. **Chinese Comments**: Code comments are written in Chinese
