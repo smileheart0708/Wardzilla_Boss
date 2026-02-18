@@ -44,7 +44,7 @@ export function handleBossDeathSequence(
     closest: 1,
   })[0];
 
-  if (deathTimer < 295) {
+  if (deathTimer < 270) {
     const rewardDropLocation = {
       x: wardzillaLocation.x,
       y: wardzillaLocation.y + 4.25,

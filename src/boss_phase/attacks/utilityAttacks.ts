@@ -197,6 +197,8 @@ export function handleUtilityAttackCategory(
     }).length;
 
     if (nearbyMinionCount >= MINION_SPAWN_MAX_COUNT) {
+      // 小怪达到上限时，强制放弃该技能，避免触发无效的无敌召唤动画
+      wardzilla.setProperty("ptd:attack", "idle");
       wardzilla.setProperty("ptd:attack_timer", 0);
       wardzilla.setProperty("ptd:switch_attack", true);
       wardzilla.triggerEvent("ptd:melee");
