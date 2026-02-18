@@ -152,6 +152,16 @@
             {
               "on_damage": {
                 "filters": {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "wardzilla"
+                }
+              },
+              "deals_damage": false
+            },
+            {
+              "on_damage": {
+                "filters": {
                   "test": "actor_health",
                   "subject": "self",
                   "operator": "<=",
