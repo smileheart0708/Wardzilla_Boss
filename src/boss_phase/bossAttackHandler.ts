@@ -2,26 +2,26 @@ import { Entity } from "@minecraft/server";
 import { handleMeleeAttackCategory } from "./attacks/meleeAttacks";
 import { handleRangedAttackCategory } from "./attacks/rangedAttacks";
 import { handleUtilityAttackCategory } from "./attacks/utilityAttacks";
-import type { BossAttackProperty } from "./attacks/bossAttackTypes";
+import type { SelectableBossAttack } from "./attacks/bossAttackTypes";
 
 export function attackTypeHandler(
   wardzilla: Entity,
   target: Entity,
-  attack: BossAttackProperty,
-): void {
+  attack: SelectableBossAttack,
+): boolean {
   const attackTimer = wardzilla.getProperty("ptd:attack_timer") as number;
 
   if (wardzilla?.isValid && target != undefined) {
     if (handleMeleeAttackCategory(wardzilla, target, attack)) {
-      return;
+      return true;
     }
 
     if (handleRangedAttackCategory(wardzilla, target, attack)) {
-      return;
+      return true;
     }
 
     if (handleUtilityAttackCategory(wardzilla, target, attack)) {
-      return;
+      return true;
     }
 
     if (attackTimer != 0) {
@@ -29,7 +29,7 @@ export function attackTypeHandler(
     }
     wardzilla.setProperty("ptd:switch_attack", true);
     wardzilla.triggerEvent("ptd:melee");
-    return;
+    return false;
   }
 
   if (attackTimer != 0) {
@@ -37,4 +37,5 @@ export function attackTypeHandler(
   }
   wardzilla.setProperty("ptd:switch_attack", true);
   wardzilla.triggerEvent("ptd:melee");
+  return false;
 }

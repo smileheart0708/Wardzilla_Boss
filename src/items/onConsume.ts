@@ -17,7 +17,7 @@ import { ItemStack, Player } from "@minecraft/server";
  * 当玩家食用 ptd:wardzilla_heart 时，获得多项增益效果
  * 
  * 增益列表：
- * - 伤害吸收（Absorption II）：额外生命值护盾
+ * - 伤害吸收（Absorption IV）：额外生命值护盾
  * - 生命恢复（Regeneration III）：持续恢复生命
  * - 抗性提升（Resistance III）：减少受到的伤害
  * - 力量（Strength IV）：增加近战伤害
@@ -33,7 +33,7 @@ export function onConsume(user: Player, item: ItemStack): void {
   const itemName = item.typeId;
 
   if (itemName === "ptd:wardzilla_heart") {
-    user.addEffect("absorption", 8000, { amplifier: 1, showParticles: false });
+    user.addEffect("absorption", 8000, { amplifier: 3, showParticles: false });
     user.addEffect("regeneration", 8000, { amplifier: 2, showParticles: false });
     user.addEffect("resistance", 8000, { amplifier: 2, showParticles: false });
     user.addEffect("strength", 8000, { amplifier: 3, showParticles: false });

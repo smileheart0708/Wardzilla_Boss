@@ -1,68 +1,39 @@
 import { Entity, EntityComponentTypes } from "@minecraft/server";
-import type { BossAttackProperty } from "./attacks/bossAttackTypes";
-import { attackTypeHandler } from "./bossAttackHandler";
 import {
-  BOSS_DEATH_HEALTH_THRESHOLD,
-  MINION_SPAWN_MAX_COUNT,
-  MINION_SPAWN_MAX_DISTANCE,
-} from "./bossConstants";
+  isSelectableBossAttack,
+  type BossAttackProperty,
+  type SelectableBossAttack,
+} from "./attacks/bossAttackTypes";
+import { attackTypeHandler } from "./bossAttackHandler";
+import { BOSS_DEATH_HEALTH_THRESHOLD } from "./bossConstants";
+import {
+  clearBossAttackRuntimeState,
+  clearPendingBossAttack,
+  hasPendingBossAttack,
+  markBossAttackStarted,
+  settleBossAttackLifecycle,
+  tickBossAttackCooldowns,
+} from "./bossAttackCooldown";
 import { handleBossDeathSequence } from "./bossDeathPhase";
-import { applyAttackRangeSelection, selectBossTarget } from "./bossTargeting";
+import { selectBossAttackFromPool } from "./bossAttackSelection";
+import { selectBossTarget } from "./bossTargeting";
 import { calculateDistanceSquared } from "./bossUtils";
 
 export { calculateDistance } from "./bossUtils";
 
-const ATTACK_REROLL_MAX_ATTEMPTS = 6;
-const MELEE_RANGE_MAX_DISTANCE_SQUARED = 16;
-const MEDIUM_RANGE_MAX_DISTANCE_SQUARED = 144;
-
-function getRangeEventId(distanceSquared: number): string {
-  if (distanceSquared <= MELEE_RANGE_MAX_DISTANCE_SQUARED) {
-    return "ptd:melee_range";
-  }
-  if (distanceSquared <= MEDIUM_RANGE_MAX_DISTANCE_SQUARED) {
-    return "ptd:medium_range";
-  }
-  return "ptd:long_range";
-}
-
-function canUseInvulnerableAttack(wardzilla: Entity): boolean {
-  const nearbyMinionCount = wardzilla.dimension.getEntities({
-    location: wardzilla.location,
-    maxDistance: MINION_SPAWN_MAX_DISTANCE,
-    type: "ptd:wardzilla_minion",
-  }).length;
-
-  return nearbyMinionCount < MINION_SPAWN_MAX_COUNT;
-}
-
-function getFallbackAttackByDistance(distanceSquared: number): string {
-  if (distanceSquared <= MELEE_RANGE_MAX_DISTANCE_SQUARED) {
-    return "tailwhipslam";
-  }
-  if (distanceSquared <= MEDIUM_RANGE_MAX_DISTANCE_SQUARED) {
-    return "warcry";
-  }
-  return "soulsrelease";
-}
-
-function rerollAttackWithoutInvulnerable(
+function startAttack(
   wardzilla: Entity,
-  distanceSquared: number,
-): BossAttackProperty {
-  const rangeEventId = getRangeEventId(distanceSquared);
-
-  for (let attempt = 0; attempt < ATTACK_REROLL_MAX_ATTEMPTS; attempt++) {
-    wardzilla.triggerEvent(rangeEventId);
-    const rerolledAttack = wardzilla.getProperty("ptd:attack") as BossAttackProperty;
-    if (rerolledAttack !== "invulnerable") {
-      return rerolledAttack;
-    }
+  target: Entity,
+  attack: SelectableBossAttack,
+): void {
+  const isAttackStarted = attackTypeHandler(wardzilla, target, attack);
+  if (isAttackStarted) {
+    markBossAttackStarted(wardzilla, attack);
+    return;
   }
 
-  const fallbackAttack = getFallbackAttackByDistance(distanceSquared);
-  wardzilla.setProperty("ptd:attack", fallbackAttack);
-  return fallbackAttack;
+  clearPendingBossAttack(wardzilla);
+  wardzilla.setProperty("ptd:switch_attack", true);
 }
 
 export function wardzillaMechanics(wardzilla: Entity): void {
@@ -79,7 +50,16 @@ export function wardzillaMechanics(wardzilla: Entity): void {
   }
 
   if (isDead) {
+    clearBossAttackRuntimeState(wardzilla);
     handleBossDeathSequence(wardzilla, deathTimer, wardzillaLocation);
+    return;
+  }
+
+  tickBossAttackCooldowns(wardzilla);
+  settleBossAttackLifecycle(wardzilla, attackTimer);
+
+  // 保护：技能已启动但计时器尚未推进到 >0 的这 1tick，避免重复创建 interval
+  if (hasPendingBossAttack(wardzilla)) {
     return;
   }
 
@@ -112,12 +92,22 @@ export function wardzillaMechanics(wardzilla: Entity): void {
     wardzillaLocation,
     target.location,
   );
-  applyAttackRangeSelection(wardzilla, distanceSquared, switchAttack);
 
-  let attack = wardzilla.getProperty("ptd:attack") as BossAttackProperty;
-  if (attack === "invulnerable" && !canUseInvulnerableAttack(wardzilla)) {
-    attack = rerollAttackWithoutInvulnerable(wardzilla, distanceSquared);
+  if (switchAttack) {
+    const selectedAttack = selectBossAttackFromPool(
+      wardzilla,
+      distanceSquared,
+      health,
+    );
+    wardzilla.setProperty("ptd:attack", selectedAttack);
+    wardzilla.setProperty("ptd:switch_attack", false);
   }
 
-  attackTypeHandler(wardzilla, target, attack);
+  const attack = wardzilla.getProperty("ptd:attack") as BossAttackProperty;
+  if (!isSelectableBossAttack(attack)) {
+    wardzilla.setProperty("ptd:switch_attack", true);
+    return;
+  }
+
+  startAttack(wardzilla, target, attack);
 }

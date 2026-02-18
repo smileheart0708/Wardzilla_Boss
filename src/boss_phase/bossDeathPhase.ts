@@ -35,16 +35,10 @@ export function handleBossDeathSequence(
   currentDeathTimer: number,
   wardzillaLocation: Vector3,
 ): void {
-  const deathTimer = Math.min(currentDeathTimer + 1, 380);
+  const deathTimer = Math.min(currentDeathTimer + 1, 400);
   wardzilla.setProperty("ptd:death_timer", deathTimer);
 
-  const player = wardzilla.dimension.getPlayers({
-    location: wardzillaLocation,
-    maxDistance: 128,
-    closest: 1,
-  })[0];
-
-  if (deathTimer < 270) {
+  if (deathTimer < 260) {
     const rewardDropLocation = {
       x: wardzillaLocation.x,
       y: wardzillaLocation.y + 4.25,
@@ -58,35 +52,36 @@ export function handleBossDeathSequence(
     dropContinuousLoot(wardzilla, rewardDropLocation);
   }
 
-  switch (deathTimer) {
-    case 30:
-      wardzilla.dimension
-        .getEntities({
-          location: wardzillaLocation,
-          maxDistance: 128,
-          families: ["wardzilla_minion"],
-        })
-        .forEach((entity: Entity) => {
-          entity.applyDamage(9999, {
-            damagingEntity: player,
-            cause: EntityDamageCause.entityAttack,
-          });
+  if (deathTimer === 30) {
+    const player = wardzilla.dimension.getPlayers({
+      location: wardzillaLocation,
+      maxDistance: 128,
+      closest: 1,
+    })[0];
+
+    wardzilla.dimension
+      .getEntities({
+        location: wardzillaLocation,
+        maxDistance: 128,
+        families: ["wardzilla_minion"],
+      })
+      .forEach((entity: Entity) => {
+        entity.applyDamage(9999, {
+          damagingEntity: player,
+          cause: EntityDamageCause.entityAttack,
         });
-      break;
+      });
+  }
 
-    case 360:
-      wardzilla.dimension.spawnItem(
-        new ItemStack("minecraft:sculk_catalyst", randomInt(4, 8)),
-        wardzillaLocation,
-      );
-      wardzilla.dimension.spawnItem(
-        new ItemStack("ptd:wardzilla_heart", 1),
-        wardzillaLocation,
-      );
-      break;
-
-    case 380:
-      wardzilla.remove();
-      break;
+  if (deathTimer === 400) {
+    wardzilla.dimension.spawnItem(
+      new ItemStack("minecraft:sculk_catalyst", randomInt(4, 8)),
+      wardzillaLocation,
+    );
+    wardzilla.dimension.spawnItem(
+      new ItemStack("ptd:wardzilla_heart", 1),
+      wardzillaLocation,
+    );
+    wardzilla.remove();
   }
 }

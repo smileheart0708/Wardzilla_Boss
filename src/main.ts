@@ -10,6 +10,7 @@
 import { Entity, system, world } from "@minecraft/server";
 import { spawningMechanics, wardzillaTailMechanics } from "./tail_phase/tail";
 import { wardzillaMechanics } from "./boss_phase/boss";
+import { clearBossAttackRuntimeState } from "./boss_phase/bossAttackCooldown";
 import {
   guardBossDeathSequenceOnHurt,
   recoverBossUnexpectedDeath,
@@ -56,6 +57,7 @@ world.afterEvents.entityLoad.subscribe((data) => {
   const entityType = entity.typeId;
 
   if (entityType === "ptd:wardzilla") {
+    clearBossAttackRuntimeState(entity);
     entity.setProperty("ptd:attack_timer", 0);
     entity.setProperty("ptd:switch_attack", true);
     entity.triggerEvent("ptd:remove_invulnerable");
@@ -100,6 +102,9 @@ world.afterEvents.entityHurt.subscribe((data) => {
  */
 world.afterEvents.entityDie.subscribe((data) => {
   const deadEntity = data.deadEntity;
+  if (deadEntity.typeId === "ptd:wardzilla") {
+    clearBossAttackRuntimeState(deadEntity);
+  }
   recoverTailUnexpectedDeath(deadEntity);
   recoverBossUnexpectedDeath(deadEntity);
 });
