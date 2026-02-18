@@ -1,13 +1,11 @@
-import { Entity, EntityComponentTypes, system } from "@minecraft/server";
+import { Entity, EntityComponentTypes } from "@minecraft/server";
 import {
   executeTailWhipAttack,
   handleCooldownAndTiming,
   resetTailAttackState,
 } from "./tailAttackCycle";
-import {
-  TAIL_PHASE2_HEALTH_THRESHOLD,
-  TAIL_PHASE2_SUMMON_DELAY,
-} from "./tailConstants";
+import { TAIL_PHASE2_HEALTH_THRESHOLD } from "./tailConstants";
+import { triggerTailPhaseTransition } from "./tailLifecycleGuard";
 import { handleWardenSpawnReplacement } from "./tailSpawn";
 import { selectTailTarget } from "./tailTargeting";
 
@@ -32,21 +30,12 @@ export function wardzillaTailMechanics(wardzillaTail: Entity): void {
     "ptd:tail_whip_timing",
   ) as number;
   const isAttacking = wardzillaTail.getProperty("ptd:attacking") as boolean;
-  const isDead = wardzillaTail.getProperty("ptd:dead") as boolean;
   const health =
     wardzillaTail.getComponent(EntityComponentTypes.Health)?.currentValue ?? 0;
   const tailLocation = wardzillaTail.location;
 
   if (health <= TAIL_PHASE2_HEALTH_THRESHOLD) {
-    if (!isDead) {
-      wardzillaTail.triggerEvent("ptd:phase2");
-
-      const summonWardzilla = system.runTimeout(() => {
-        wardzillaTail.dimension.spawnEntity("ptd:wardzilla", tailLocation);
-        wardzillaTail.remove();
-        system.clearRun(summonWardzilla);
-      }, TAIL_PHASE2_SUMMON_DELAY);
-    }
+    triggerTailPhaseTransition(wardzillaTail);
   } else {
     const target = selectTailTarget(wardzillaTail, tailLocation);
 

@@ -40,6 +40,14 @@
           }
         ]
       },
+      "minecraft:timer": {
+        "time": 0.25,
+        "looping": false,
+        "time_down_event": {
+          "event": "ptd:despawn",
+          "target": "self"
+        }
+      },
       "minecraft:behavior.knockback_roar": {
         "priority": 0,
         "attack_time": 0.05,

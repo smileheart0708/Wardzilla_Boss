@@ -141,17 +141,6 @@
             {
               "cause": "projectile",
               "deals_damage": false
-            },
-            {
-              "on_damage": {
-                "filters": {
-                  "test": "actor_health",
-                  "subject": "self",
-                  "operator": "<=",
-                  "value": 100
-                }
-              },
-              "deals_damage": false
             }
           ]
         },
