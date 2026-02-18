@@ -227,7 +227,7 @@ function trackTarget(
   projectile: any,
   projectileLocation: { x: number; y: number; z: number },
   targetLocation: { x: number; y: number; z: number },
-  soulId: string,
+  _soulId: string,
   speed: number,
 ): void {
   // 计算方向向量（从投射物指向目标）

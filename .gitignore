@@ -32,3 +32,6 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 *.js
 # Finder (MacOS) folder config
 .DS_Store
+
+*.mcaddon
+*.zip

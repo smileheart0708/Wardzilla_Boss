@@ -218,9 +218,6 @@ export function handleRangedAttackCategory(
                     ((shockwaveRadius - distance) / shockwaveRadius) *
                       (12 - 4) +
                     4;
-                  const knockbackVerticalStrength =
-                    ((shockwaveRadius - distance) / shockwaveRadius) * (2 - 1) +
-                    1;
                   if (
                     LARGE_KNOCKBACK_IMMUNE_TYPES.includes(entityType) &&
                     distance <= 16
@@ -261,9 +258,6 @@ export function handleRangedAttackCategory(
                     ((shockwaveRadius - distance) / shockwaveRadius) *
                       (12 - 4) +
                     4;
-                  const verticalStrength =
-                    ((shockwaveRadius - distance) / shockwaveRadius) * (2 - 1) +
-                    1;
                   player.applyKnockback({ x: nx, z: nz }, horizontalStrength);
                   player.setOnFire(5, true);
                 });
