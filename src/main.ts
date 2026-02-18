@@ -22,7 +22,6 @@ import {
   soulTracking,
 } from "./projectiles/soulProjectile";
 import { sonicBoom } from "./projectiles/sonicBoom";
-import { onConsume } from "./items/onConsume";
 import {
   guardTailPhaseTransitionOnHurt,
   recoverTailUnexpectedDeath,
@@ -107,17 +106,6 @@ world.afterEvents.entityDie.subscribe((data) => {
   }
   recoverTailUnexpectedDeath(deadEntity);
   recoverBossUnexpectedDeath(deadEntity);
-});
-
-/**
- * 物品使用完成事件订阅
- *
- * 处理自定义物品（如 Wardzilla Heart）的使用效果
- */
-world.afterEvents.itemCompleteUse.subscribe((data) => {
-  const player = data.source;
-  const item = data.itemStack;
-  onConsume(player, item);
 });
 
 /**

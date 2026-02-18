@@ -16,7 +16,57 @@
       "minecraft:food": {
         "can_always_eat": true,
         "nutrition": 15,
-        "saturation_modifier": 10
+        "saturation_modifier": 10,
+        "effects": [
+          {
+            "name": "absorption",
+            "chance": 1,
+            "duration": 400,
+            "amplifier": 3
+          },
+          {
+            "name": "regeneration",
+            "chance": 1,
+            "duration": 400,
+            "amplifier": 2
+          },
+          {
+            "name": "resistance",
+            "chance": 1,
+            "duration": 400,
+            "amplifier": 2
+          },
+          {
+            "name": "strength",
+            "chance": 1,
+            "duration": 400,
+            "amplifier": 3
+          },
+          {
+            "name": "fire_resistance",
+            "chance": 1,
+            "duration": 400,
+            "amplifier": 0
+          },
+          {
+            "name": "night_vision",
+            "chance": 1,
+            "duration": 400,
+            "amplifier": 0
+          },
+          {
+            "name": "health_boost",
+            "chance": 1,
+            "duration": 400,
+            "amplifier": 3
+          },
+          {
+            "name": "speed",
+            "chance": 1,
+            "duration": 400,
+            "amplifier": 4
+          }
+        ]
       },
       "minecraft:max_stack_size": {
         "value": 16

@@ -7,8 +7,9 @@
  * ┌────────────────────────────────────────────────────────────┐
  * │ 0-260 tick (0-13秒): 持续掉落经验和随机战利品              │
  * │   - 每帧生成 4 个经验球                                    │
- * │   - 每帧有概率掉落回响碎片(30%)、骨头(50%)、骨粉(20%)      │
- * │   - 每帧��定掉落腐肉                                       │
+ * │   - 每帧有概率掉落回响碎片(10%)、潜声(25%)、催发体(5%)     │
+ * │     骨头(15%)、骨粉(2%)                                   │
+ * │   - 每帧一定掉落腐肉                                       │
  * ├────────────────────────────────────────────────────────────┤
  * │ 30 tick (1.5秒): 清除所有小兵                              │
  * │   - Boss 死亡时，周围的小兵一同消亡                        │
@@ -16,6 +17,8 @@
  * ├────────────────────────────────────────────────────────────┤
  * │ 400 tick (20秒): 最终奖励和实体移除                        │
  * │   - 掉落幽匿催发体 x4-8                                    │
+ * │   - 掉落骨头 x1-19                                         │
+ * │   - 50% 概率掉落 Wardzilla Tail x1                         │
  * │   - 掉落 Wardzilla 心脏（稀有掉落）                        │
  * │   - 移除 Boss 实体                                         │
  * └────────────────────────────────────────────────────────────┘
@@ -39,27 +42,40 @@ function randomInt(min: number, max: number): number {
  * 持续掉落随机战利品
  *
  * 每次调用生成一组随机物品，概率分布：
- * - 回响碎片：30%
- * - 骨头：50%
- * - 骨粉：20%
+ * - 回响碎片：10%
+ * - 潜声：25%
+ * - 幽匿催发体：5%
+ * - 骨头：15%
+ * - 骨粉：2%
  * - 腐肉：100%（必定掉落）
  *
  * @param wardzilla - Boss 实体（用于获取维度）
  * @param dropLocation - 掉落位置
  */
 function dropContinuousLoot(wardzilla: Entity, dropLocation: Vector3): void {
-  if (Math.random() < 0.3) {
+  if (Math.random() < 0.1) {
     wardzilla.dimension.spawnItem(
       new ItemStack("minecraft:echo_shard", 1),
       dropLocation,
     );
   }
 
-  if (Math.random() < 0.5) {
+  if (Math.random() < 0.25) {
+    wardzilla.dimension.spawnItem(new ItemStack("minecraft:sculk", 1), dropLocation);
+  }
+
+  if (Math.random() < 0.05) {
+    wardzilla.dimension.spawnItem(
+      new ItemStack("minecraft:sculk_catalyst", 1),
+      dropLocation,
+    );
+  }
+
+  if (Math.random() < 0.15) {
     wardzilla.dimension.spawnItem(new ItemStack("minecraft:bone", 1), dropLocation);
   }
 
-  if (Math.random() < 0.2) {
+  if (Math.random() < 0.02) {
     wardzilla.dimension.spawnItem(
       new ItemStack("minecraft:bone_meal", 1),
       dropLocation,
@@ -138,6 +154,18 @@ export function handleBossDeathSequence(
       new ItemStack("minecraft:sculk_catalyst", randomInt(4, 8)),
       wardzillaLocation,
     );
+    // 掉落骨头：1-19 个随机数量
+    wardzilla.dimension.spawnItem(
+      new ItemStack("minecraft:bone", randomInt(1, 19)),
+      wardzillaLocation,
+    );
+    // 50% 概率掉落 Wardzilla Tail
+    if (Math.random() < 0.5) {
+      wardzilla.dimension.spawnItem(
+        new ItemStack("ptd:wardzilla_tail", 1),
+        wardzillaLocation,
+      );
+    }
     // 掉落 Wardzilla 心脏（稀有物品）
     wardzilla.dimension.spawnItem(
       new ItemStack("ptd:wardzilla_heart", 1),
