@@ -56,9 +56,9 @@
  */
 
 import { Entity, EntityComponentTypes } from "@minecraft/server";
+import { readBooleanProperty, readNumberProperty } from "../entityProperty";
 import {
   isSelectableBossAttack,
-  type BossAttackProperty,
   type SelectableBossAttack,
 } from "./attacks/bossAttackTypes";
 import { attackTypeHandler } from "./bossAttackHandler";
@@ -120,10 +120,10 @@ function startAttack(
  */
 export function wardzillaMechanics(wardzilla: Entity): void {
   // ========== 阶段 1：读取状态属性 ==========
-  const attackTimer = wardzilla.getProperty("ptd:attack_timer") as number;
-  const deathTimer = wardzilla.getProperty("ptd:death_timer") as number;
-  const isSpawning = wardzilla.getProperty("ptd:spawning") as boolean;
-  const isDead = wardzilla.getProperty("ptd:dead") as boolean;
+  const attackTimer = readNumberProperty(wardzilla, "ptd:attack_timer");
+  const deathTimer = readNumberProperty(wardzilla, "ptd:death_timer");
+  const isSpawning = readBooleanProperty(wardzilla, "ptd:spawning");
+  const isDead = readBooleanProperty(wardzilla, "ptd:dead");
   const health =
     wardzilla.getComponent(EntityComponentTypes.Health)?.currentValue ?? 0;
   const wardzillaLocation = wardzilla.location;
@@ -161,13 +161,13 @@ export function wardzillaMechanics(wardzilla: Entity): void {
 
   // ========== 阶段 5：目标选择 ==========
   const attackType = wardzilla.getProperty("ptd:attack_type");
-  const switchAttack = wardzilla.getProperty("ptd:switch_attack") as boolean;
+  const switchAttack = readBooleanProperty(wardzilla, "ptd:switch_attack");
 
   const target = selectBossTarget(wardzilla, wardzillaLocation);
 
   // 无目标时重置状态，等待新目标出现
   if (!target) {
-    if (attackTimer != 0) {
+    if (attackTimer !== 0) {
       wardzilla.setProperty("ptd:attack_timer", 0);
     }
 
@@ -201,7 +201,7 @@ export function wardzillaMechanics(wardzilla: Entity): void {
   }
 
   // ========== 阶段 7：启动技能 ==========
-  const attack = wardzilla.getProperty("ptd:attack") as BossAttackProperty;
+  const attack = wardzilla.getProperty("ptd:attack");
   if (!isSelectableBossAttack(attack)) {
     wardzilla.setProperty("ptd:switch_attack", true);
     return;

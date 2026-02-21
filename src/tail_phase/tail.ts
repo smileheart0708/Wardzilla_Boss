@@ -1,4 +1,5 @@
 import { Entity, EntityComponentTypes } from "@minecraft/server";
+import { readBooleanProperty, readNumberProperty } from "../entityProperty";
 import {
   executeTailWhipAttack,
   handleCooldownAndTiming,
@@ -20,16 +21,14 @@ export function spawningMechanics(warden: Entity): void {
  * Wardzilla Tail 核心攻击逻辑
  */
 export function wardzillaTailMechanics(wardzillaTail: Entity): void {
-  const isSpawning = wardzillaTail.getProperty("ptd:spawning") as boolean;
+  const isSpawning = readBooleanProperty(wardzillaTail, "ptd:spawning");
   if (isSpawning) {
     return;
   }
 
-  let cooldown = wardzillaTail.getProperty("ptd:cooldown") as number;
-  const tailWhipTiming = wardzillaTail.getProperty(
-    "ptd:tail_whip_timing",
-  ) as number;
-  const isAttacking = wardzillaTail.getProperty("ptd:attacking") as boolean;
+  let cooldown = readNumberProperty(wardzillaTail, "ptd:cooldown");
+  const tailWhipTiming = readNumberProperty(wardzillaTail, "ptd:tail_whip_timing");
+  const isAttacking = readBooleanProperty(wardzillaTail, "ptd:attacking");
   const health =
     wardzillaTail.getComponent(EntityComponentTypes.Health)?.currentValue ?? 0;
   const tailLocation = wardzillaTail.location;
