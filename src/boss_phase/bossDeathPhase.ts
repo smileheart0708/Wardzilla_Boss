@@ -140,8 +140,15 @@ export function handleBossDeathSequence(
         families: ["wardzilla_minion"],
       })
       .forEach((entity: Entity) => {
+        if (player !== undefined) {
+          entity.applyDamage(9999, {
+            damagingEntity: player,
+            cause: EntityDamageCause.entityAttack,
+          });
+          return;
+        }
+
         entity.applyDamage(9999, {
-          damagingEntity: player,
           cause: EntityDamageCause.entityAttack,
         });
       });
