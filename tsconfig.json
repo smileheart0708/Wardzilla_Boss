@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    // Environment setup & latest features
     "lib": ["ESNext"],
     "target": "ESNext",
     "module": "Preserve",
@@ -14,16 +13,20 @@
     "verbatimModuleSyntax": true,
     "noEmit": true,
 
-    // Best practices
-    "strict": true,
-    "skipLibCheck": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedIndexedAccess": true,
-    "noImplicitOverride": true,
+    // --- 核心严格模式 ---
+    "strict": true, // 开启 8 项基础严格检查
 
-    // Some stricter flags
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noPropertyAccessFromIndexSignature": false
+    // --- 进阶严格检查（全开启才是最强） ---
+    "noUncheckedIndexedAccess": true,      // 访问数组索引必须检查 undefined
+    "noImplicitOverride": true,            // 覆盖父类必须写 override
+    "noPropertyAccessFromIndexSignature": true, // 【改回 true】强制使用方括号访问动态属性
+    "noImplicitReturns": true,             // 【新增】函数必须有明确返回路径
+    "exactOptionalPropertyTypes": true,    // 【新增】可选属性类型必须精确
+    "noFallthroughCasesInSwitch": true,    // 防止 switch 穿透
+    "noUnusedLocals": true,                // 禁止未使用的局部变量
+    "noUnusedParameters": true,            // 禁止未使用的参数
+    
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
   }
 }
