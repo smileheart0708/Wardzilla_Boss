@@ -50,6 +50,8 @@ export const BOSS_ATTACK_IDS = [
  */
 export type BossAttackId = (typeof BOSS_ATTACK_IDS)[number];
 
+const BOSS_ATTACK_ID_SET: ReadonlySet<string> = new Set(BOSS_ATTACK_IDS);
+
 /**
  * 实体属性中的技能值类型
  *
@@ -99,7 +101,7 @@ export type SelectableBossAttack = Exclude<BossAttackId, "none">;
  *
  * 使用示例：
  * ```ts
- * const attack = wardzilla.getProperty("ptd:attack") as BossAttackProperty;
+ * const attack = wardzilla.getProperty("ptd:attack");
  * if (isSelectableBossAttack(attack)) {
  *   // 此处 attack 类型已窄化为 SelectableBossAttack
  *   startAttack(wardzilla, target, attack);
@@ -107,11 +109,11 @@ export type SelectableBossAttack = Exclude<BossAttackId, "none">;
  * ```
  */
 export function isSelectableBossAttack(
-  attack: BossAttackProperty,
+  attack: unknown,
 ): attack is SelectableBossAttack {
-  if (attack === undefined) {
-    return false;
-  }
-
-  return attack !== "none";
+  return (
+    typeof attack === "string" &&
+    BOSS_ATTACK_ID_SET.has(attack) &&
+    attack !== "none"
+  );
 }
