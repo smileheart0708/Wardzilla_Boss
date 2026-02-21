@@ -57,6 +57,17 @@ export const NON_BASIC_ATTACK_COOLDOWNS: Record<NonBasicBossAttack, number> = {
   invulnerable: 260, // 无敌召唤：13秒，战略技能
 };
 
+const NON_BASIC_ATTACK_IDS = [
+  "idle",
+  "tailwhipslam",
+  "atomicbreath",
+  "soulsrelease",
+  "chargeshot",
+  "warcry",
+  "sonicboom",
+  "invulnerable",
+] as const satisfies readonly NonBasicBossAttack[];
+
 /**
  * 实体状态存储 Map
  *
@@ -136,9 +147,7 @@ export function tickBossAttackCooldowns(wardzilla: Entity): void {
   const state = getOrCreateState(wardzilla);
   const cooldowns = state.cooldowns;
 
-  for (const attackId of Object.keys(
-    cooldowns,
-  ) as NonBasicBossAttack[]) {
+  for (const attackId of NON_BASIC_ATTACK_IDS) {
     const currentCooldown = cooldowns[attackId];
     if (currentCooldown <= 0) {
       continue;
