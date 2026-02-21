@@ -1,14 +1,15 @@
 import { Entity, EntityDamageCause, system } from "@minecraft/server";
+import { readNumberProperty } from "../../entityProperty";
 import { COMMON_EXCLUDE_TYPES } from "../bossConstants";
 import { calculateDistance } from "../bossUtils";
-import type { BossAttackProperty } from "./bossAttackTypes";
+import type { SelectableBossAttack } from "./bossAttackTypes";
 
 export function handleMeleeAttackCategory(
   wardzilla: Entity,
   target: Entity,
-  attack: BossAttackProperty,
+  attack: SelectableBossAttack,
 ): boolean {
-  let attackTimer = wardzilla.getProperty("ptd:attack_timer") as number;
+  let attackTimer = readNumberProperty(wardzilla, "ptd:attack_timer");
   if (attack === "swiperight" || attack === "swipeleft") {
     let swipe = system.runInterval(() => {
       // 计时器递增但不超过最大值，确保动画有明确终点
@@ -23,7 +24,7 @@ export function handleMeleeAttackCategory(
         attackTimer = 0;
         system.clearRun(swipe); // 清理定时器防止内存泄漏
       }
-      if (wardzilla?.isValid && target != undefined) {
+      if (wardzilla.isValid && target.isValid) {
         const wardzillaLocation = wardzilla.location;
         const targetLocation = target.location;
         const distance = calculateDistance(wardzillaLocation, targetLocation);
@@ -79,7 +80,7 @@ export function handleMeleeAttackCategory(
         attackTimer = 0;
         system.clearRun(swipe);
       }
-      if (wardzilla?.isValid && target != undefined) {
+      if (wardzilla.isValid && target.isValid) {
         const wardzillaLocation = wardzilla.location;
         const targetLocation = target.location;
         const distance = calculateDistance(wardzillaLocation, targetLocation);

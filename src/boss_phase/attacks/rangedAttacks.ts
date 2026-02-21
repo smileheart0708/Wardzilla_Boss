@@ -5,6 +5,7 @@ import {
   Player,
   system,
 } from "@minecraft/server";
+import { readNumberProperty } from "../../entityProperty";
 import {
   COMMON_EXCLUDE_TYPES,
   LARGE_KNOCKBACK_IMMUNE_TYPES,
@@ -12,14 +13,14 @@ import {
   TARGET_EXCLUDE_TYPES,
 } from "../bossConstants";
 import { calculateDistance } from "../bossUtils";
-import type { BossAttackProperty } from "./bossAttackTypes";
+import type { SelectableBossAttack } from "./bossAttackTypes";
 
 export function handleRangedAttackCategory(
   wardzilla: Entity,
   target: Entity,
-  attack: BossAttackProperty,
+  attack: SelectableBossAttack,
 ): boolean {
-  let attackTimer = wardzilla.getProperty("ptd:attack_timer") as number;
+  let attackTimer = readNumberProperty(wardzilla, "ptd:attack_timer");
   if (attack === "tailwhipslam") {
     // === 尾巴猛击攻击 ===
     // 持续105tick，在31tick时产生冲击波
@@ -33,7 +34,7 @@ export function handleRangedAttackCategory(
         attackTimer = 0;
         system.clearRun(tailWhipSlam);
       }
-      if (wardzilla?.isValid && target != undefined) {
+      if (wardzilla.isValid && target.isValid) {
         const wardzillaLocation = wardzilla.location;
 
         // 计算冲击波生成位置：沿Boss视线方向偏移9格
@@ -114,8 +115,8 @@ export function handleRangedAttackCategory(
                   LARGE_KNOCKBACK_IMMUNE_TYPES.includes(entityType) &&
                   distance <= 16
                 ) {
-                  entity?.applyImpulse(impulse);
-                  entity?.applyDamage(40, {
+                  entity.applyImpulse(impulse);
+                  entity.applyDamage(40, {
                     damagingEntity: wardzilla,
                     cause: EntityDamageCause.entityAttack,
                   });
@@ -138,7 +139,7 @@ export function handleRangedAttackCategory(
         attackTimer = 0;
         system.clearRun(atomicBreath);
       }
-      if (wardzilla?.isValid && target != undefined) {
+      if (wardzilla.isValid && target.isValid) {
         const wardzillaLocation = wardzilla.location;
         const targetLocation = target.location;
         const distance = calculateDistance(wardzillaLocation, targetLocation);
@@ -154,8 +155,8 @@ export function handleRangedAttackCategory(
               excludeTypes: TARGET_EXCLUDE_TYPES,
             })
             .forEach((entity) => {
-              entity?.setOnFire(12, true);
-              entity?.applyDamage(18, {
+              entity.setOnFire(12, true);
+              entity.applyDamage(18, {
                 damagingEntity: wardzilla,
                 cause: EntityDamageCause.entityAttack,
               });
@@ -167,8 +168,8 @@ export function handleRangedAttackCategory(
               excludeGameModes: PLAYER_EXCLUDE_GAMEMODES,
             })
             .forEach((player: Player) => {
-              player?.setOnFire(12, true);
-              player?.applyDamage(18, {
+              player.setOnFire(12, true);
+              player.applyDamage(18, {
                 damagingEntity: wardzilla,
                 cause: EntityDamageCause.entityAttack,
               });
@@ -224,12 +225,12 @@ export function handleRangedAttackCategory(
                   ) {
                     entity.applyImpulse(impulse);
                     if (entityType === "minecraft:warden")
-                      entity?.applyDamage(150, {
+                      entity.applyDamage(150, {
                         damagingEntity: wardzilla,
                         cause: EntityDamageCause.entityAttack,
                       });
                     else
-                      entity?.applyDamage(40, {
+                      entity.applyDamage(40, {
                         damagingEntity: wardzilla,
                         cause: EntityDamageCause.entityAttack,
                       });
@@ -279,7 +280,7 @@ export function handleRangedAttackCategory(
         attackTimer = 0;
         system.clearRun(chargeShot);
       }
-      if (wardzilla?.isValid && target != undefined) {
+      if (wardzilla.isValid && target.isValid) {
         const wardzillaLocation = wardzilla.location;
         const targetLocation = target.location;
         const distance = calculateDistance(wardzillaLocation, targetLocation);
@@ -303,7 +304,7 @@ export function handleRangedAttackCategory(
             break;
           case 34:
             if (chargedShot) {
-              const projectile = chargedShot?.getComponent(
+              const projectile = chargedShot.getComponent(
                 EntityComponentTypes.Projectile,
               );
               const projectileLocation = chargedShot.location;
@@ -356,8 +357,8 @@ export function handleRangedAttackCategory(
               const newRotation = { x: pitch, y: yaw };
 
               // 通过实体属性同步旋转给客户端
-              chargedShot?.setProperty("ptd:rotation_x", pitch);
-              chargedShot?.setProperty("ptd:rotation_y", yaw);
+              chargedShot.setProperty("ptd:rotation_x", pitch);
+              chargedShot.setProperty("ptd:rotation_y", yaw);
 
               // 延迟1tick设置旋转，确保实体状态同步
               const setRot = system.runTimeout(() => {
@@ -380,7 +381,7 @@ export function handleRangedAttackCategory(
         attackTimer = 0;
         system.clearRun(soulsRelease);
       }
-      if (wardzilla?.isValid && target != undefined) {
+      if (wardzilla.isValid && target.isValid) {
         if (
           attackTimer === 50 ||
           attackTimer === 73 ||
@@ -409,7 +410,7 @@ export function handleRangedAttackCategory(
         attackTimer = 0;
         system.clearRun(sonicAttack);
       }
-      if (wardzilla?.isValid && target != undefined) {
+      if (wardzilla.isValid && target.isValid) {
         const wardzillaLocation = wardzilla.location;
         const targetLocation = target.location;
         const distance = calculateDistance(wardzillaLocation, targetLocation);
@@ -430,7 +431,7 @@ export function handleRangedAttackCategory(
             break;
           case 35:
             if (sonicBoom) {
-              const projectile = sonicBoom?.getComponent(
+              const projectile = sonicBoom.getComponent(
                 EntityComponentTypes.Projectile,
               );
               const projectileLocation = sonicBoom.location;

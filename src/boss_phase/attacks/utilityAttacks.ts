@@ -1,10 +1,11 @@
 import {
   Entity,
-  EntityComponentTypes,
   EntityDamageCause,
   system,
 } from "@minecraft/server";
 import type { Vector3 } from "@minecraft/server";
+import { readHealthCurrentValue, withHealthComponent } from "../../entityComponent";
+import { readNumberProperty } from "../../entityProperty";
 import {
   LARGE_KNOCKBACK_IMMUNE_TYPES,
   MINION_SPAWN_MAX_COUNT,
@@ -14,14 +15,14 @@ import {
   TARGET_EXCLUDE_TYPES,
 } from "../bossConstants";
 import { calculateDistance } from "../bossUtils";
-import type { BossAttackProperty } from "./bossAttackTypes";
+import type { SelectableBossAttack } from "./bossAttackTypes";
 
 export function handleUtilityAttackCategory(
   wardzilla: Entity,
   target: Entity,
-  attack: BossAttackProperty,
+  attack: SelectableBossAttack,
 ): boolean {
-  let attackTimer = wardzilla.getProperty("ptd:attack_timer") as number;
+  let attackTimer = readNumberProperty(wardzilla, "ptd:attack_timer");
   if (attack === "warcry") {
     let warcry = system.runInterval(() => {
       attackTimer = Math.min(attackTimer + 1, 80);
@@ -33,7 +34,7 @@ export function handleUtilityAttackCategory(
         attackTimer = 0;
         system.clearRun(warcry);
       }
-      if (wardzilla?.isValid && target != undefined) {
+      if (wardzilla.isValid && target.isValid) {
         const wardzillaLocation = wardzilla.location;
         const nearbyEntities = wardzilla.dimension.getEntities({
           location: wardzillaLocation,
@@ -50,8 +51,8 @@ export function handleUtilityAttackCategory(
         });
         if (nearbyPlayers.length > 0) {
           for (const player of nearbyPlayers) {
-            if (player?.isValid) {
-              const targetLocation = player?.location;
+            if (player.isValid) {
+              const targetLocation = player.location;
               const speed = 1.4;
               if (attackTimer >= 30 && attackTimer <= 70) {
                 const direction = {
@@ -73,12 +74,12 @@ export function handleUtilityAttackCategory(
                   y: unitVector.y * speed,
                   z: unitVector.z * speed,
                 };
-                player?.applyKnockback({ x: -velocity.x, z: -velocity.z }, 0.7);
-                player?.applyDamage(3, {
+                player.applyKnockback({ x: -velocity.x, z: -velocity.z }, 0.7);
+                player.applyDamage(3, {
                   damagingEntity: wardzilla,
                   cause: EntityDamageCause.entityAttack,
                 });
-                player?.addEffect("darkness", 60, {
+                player.addEffect("darkness", 60, {
                   amplifier: 0,
                   showParticles: true,
                 });
@@ -87,7 +88,7 @@ export function handleUtilityAttackCategory(
           }
           if (nearbyEntities.length > 0) {
             for (const entity of nearbyEntities) {
-              if (entity?.isValid) {
+              if (entity.isValid) {
                 const targetLocation = entity.location;
                 const speed = 1.4;
                 if (attackTimer >= 30 && attackTimer <= 70) {
@@ -110,15 +111,15 @@ export function handleUtilityAttackCategory(
                     y: unitVector.y * speed,
                     z: unitVector.z * speed,
                   };
-                  entity?.applyKnockback(
+                  entity.applyKnockback(
                     { x: -velocity.x, z: -velocity.z },
                     0.7,
                   );
-                  entity?.applyDamage(3, {
+                  entity.applyDamage(3, {
                     damagingEntity: wardzilla,
                     cause: EntityDamageCause.entityAttack,
                   });
-                  entity?.addEffect("darkness", 60, {
+                  entity.addEffect("darkness", 60, {
                     amplifier: 0,
                     showParticles: true,
                   });
@@ -128,7 +129,7 @@ export function handleUtilityAttackCategory(
           }
         } else if (nearbyEntities.length > 0) {
           for (const entity of nearbyEntities) {
-            if (entity?.isValid) {
+            if (entity.isValid) {
               const entityType = entity.typeId;
               const targetLocation = entity.location;
               const knockbackSpeed = 1.4;
@@ -159,17 +160,17 @@ export function handleUtilityAttackCategory(
                   z: -unitVector.z * impulseSpeed,
                 };
                 if (LARGE_KNOCKBACK_IMMUNE_TYPES.includes(entityType))
-                  entity?.applyImpulse(impulse);
+                  entity.applyImpulse(impulse);
                 else
-                  entity?.applyKnockback(
+                  entity.applyKnockback(
                     { x: -velocity.x, z: -velocity.z },
                     0.7,
                   );
-                entity?.applyDamage(3, {
+                entity.applyDamage(3, {
                   damagingEntity: wardzilla,
                   cause: EntityDamageCause.entityAttack,
                 });
-                entity?.addEffect("darkness", 60, {
+                entity.addEffect("darkness", 60, {
                   amplifier: 0,
                   showParticles: true,
                 });
@@ -215,11 +216,9 @@ export function handleUtilityAttackCategory(
         attackTimer = 0;
         system.clearRun(invulnerable);
       }
-      if (wardzilla?.isValid && target != undefined) {
+      if (wardzilla.isValid && target.isValid) {
         const wardzillaLocation = wardzilla.location;
-        const wardzillaHealth =
-          wardzilla.getComponent(EntityComponentTypes.Health)?.currentValue ??
-          0;
+        const wardzillaHealth = readHealthCurrentValue(wardzilla, 0);
         switch (attackTimer) {
           case 1:
             // 同时触发远程动画和无敌状态
@@ -237,9 +236,11 @@ export function handleUtilityAttackCategory(
           case 55:
           case 60:
             summonMinion(wardzilla, wardzillaLocation);
-            wardzilla
-              .getComponent(EntityComponentTypes.Health)
-              ?.setCurrentValue(wardzillaHealth + MINION_SPAWN_HEAL_AMOUNT);
+            withHealthComponent(wardzilla, (healthComponent) => {
+              healthComponent.setCurrentValue(
+                wardzillaHealth + MINION_SPAWN_HEAL_AMOUNT,
+              );
+            });
             break;
           case 65:
             // 移除无敌状态
@@ -308,7 +309,7 @@ export function handleUtilityAttackCategory(
         attackTimer = 0;
         system.clearRun(idle);
       }
-      if (wardzilla?.isValid && target != undefined) {
+      if (wardzilla.isValid && target.isValid) {
         switch (attackTimer) {
           case 1:
             wardzilla.setProperty("ptd:switch_attack", true);

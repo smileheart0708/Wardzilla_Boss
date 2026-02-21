@@ -11,7 +11,12 @@
  * - ptd:chargeshot: 充能射击投射物（爆炸效果）
  */
 
-import { Entity, EntityComponentTypes, GameMode } from "@minecraft/server";
+import {
+  Entity,
+  EntityComponentTypes,
+  GameMode,
+} from "@minecraft/server";
+import type { EntityProjectileComponent } from "@minecraft/server";
 import { calculateDistance } from "../boss_phase/boss";
 
 /**
@@ -42,7 +47,7 @@ export function projectileHit(
   target: Entity,
 ): void {
   const projectileType = projectile?.typeId;
-  const targetLocation = target?.location;
+  const targetLocation = target.location;
 
   if (projectileType === "ptd:soul") {
     // 灵魂投射物命中：生成灵魂粒子效果
@@ -101,11 +106,11 @@ export function projectileExplosion(source: Entity): void {
     });
 
     for (const entity of nearbyEntities) {
-      if (entity?.isValid) {
-        const location = entity?.location;
+      if (entity.isValid) {
+        const location = entity.location;
 
         // 施加黑暗效果
-        entity?.addEffect("darkness", 60, {
+        entity.addEffect("darkness", 60, {
           amplifier: 0,
           showParticles: false,
         });
@@ -139,10 +144,15 @@ export function projectileExplosion(source: Entity): void {
  * @param soul - 灵魂投射物实体
  */
 export function soulTracking(soul: Entity): void {
-  const projectile = soul?.getComponent(EntityComponentTypes.Projectile);
-  const projectileLocation = soul?.location;
+  const projectile = soul.getComponent(EntityComponentTypes.Projectile);
+  const projectileLocation = soul.location;
   const soulId = soul.id;
-  let trackingTime = soulsTracking.get(soulId) ?? 0;
+  const trackingTime = soulsTracking.get(soulId) ?? 0;
+
+  if (!projectile) {
+    soulsTracking.delete(soulId);
+    return;
+  }
 
   // 查找追踪目标：优先非玩家实体
   const nearbyEntity = soul.dimension.getEntities({
@@ -171,7 +181,7 @@ export function soulTracking(soul: Entity): void {
   const speed = 1;
 
   // ===== 目标：玩家 =====
-  if (soul && targetPlayer && trackingTime > 0) {
+  if (targetPlayer && trackingTime > 0) {
     trackTarget(
       soul,
       projectile,
@@ -183,7 +193,7 @@ export function soulTracking(soul: Entity): void {
     soulsTracking.set(soulId, Math.max(trackingTime - 1, 0));
   }
   // ===== 目标：其他实体 =====
-  else if (soul && nearbyEntity && trackingTime > 0) {
+  else if (nearbyEntity && trackingTime > 0) {
     trackTarget(
       soul,
       projectile,
@@ -196,7 +206,7 @@ export function soulTracking(soul: Entity): void {
   }
   // ===== 无目标或追踪结束：移除追踪记录 =====
   else {
-    soulsTracking?.delete(soulId);
+    soulsTracking.delete(soulId);
   }
 }
 
@@ -224,7 +234,7 @@ export function soulTracking(soul: Entity): void {
  */
 function trackTarget(
   soul: Entity,
-  projectile: any,
+  projectile: EntityProjectileComponent,
   projectileLocation: { x: number; y: number; z: number },
   targetLocation: { x: number; y: number; z: number },
   _soulId: string,
@@ -256,7 +266,7 @@ function trackTarget(
   };
 
   // 发射投射物（更新飞行方向）
-  projectile?.shoot(velocity);
+  projectile.shoot(velocity);
 
   // 计算并设置旋转角度
   const deltaX = targetLocation.x - projectileLocation.x;
@@ -278,6 +288,6 @@ function trackTarget(
   soul.setRotation(newRotation);
 
   // 同步旋转属性到实体（用于客户端动画）
-  soul?.setProperty("ptd:rotation_x", String(pitch));
-  soul?.setProperty("ptd:rotation_y", String(yaw));
+  soul.setProperty("ptd:rotation_x", String(pitch));
+  soul.setProperty("ptd:rotation_y", String(yaw));
 }

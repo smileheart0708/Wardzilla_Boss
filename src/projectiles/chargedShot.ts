@@ -31,7 +31,7 @@ export function projectileHit(
   target: Entity,
 ): void {
   const projectileType = projectile?.typeId;
-  const targetLocation = target?.location;
+  const targetLocation = target.location;
 
   if (projectileType === "ptd:chargeshot") {
     target.dimension.createExplosion(targetLocation, 7, {

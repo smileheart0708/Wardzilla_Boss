@@ -67,8 +67,10 @@ export function sonicBoom(sonicBoom: Entity): void {
     type: "ptd:wardzilla",
   })[0];
 
-  const wardzillaLocation = wardzilla?.location;
-  if (!wardzillaLocation) return;
+  if (!wardzilla) {
+    return;
+  }
+  const wardzillaLocation = wardzilla.location;
 
   /**
    * 三重循环执行伤害逻辑
@@ -83,7 +85,7 @@ export function sonicBoom(sonicBoom: Entity): void {
         try {
           // 遍历所有受影响的实体
           nearbyEntities.forEach((entity: Entity) => {
-            if (entity?.isValid) {
+            if (entity.isValid) {
               const entityType = entity.typeId;
               const entityLocation = entity.location;
 
@@ -107,8 +109,8 @@ export function sonicBoom(sonicBoom: Entity): void {
               // 根据实体类型应用不同伤害
               if (entityType === "minecraft:warden") {
                 // 监守者：最高伤害（Boss 级对抗）
-                entity?.applyImpulse(impulse);
-                entity?.applyDamage(150, {
+                entity.applyImpulse(impulse);
+                entity.applyDamage(150, {
                   cause: EntityDamageCause.sonicBoom,
                   damagingProjectile: sonicBoom,
                   damagingEntity: wardzilla,
@@ -119,16 +121,16 @@ export function sonicBoom(sonicBoom: Entity): void {
                 entityType === "minecraft:ender_dragon"
               ) {
                 // 强力生物：中等伤害
-                entity?.applyImpulse(impulse);
-                entity?.applyDamage(50, {
+                entity.applyImpulse(impulse);
+                entity.applyDamage(50, {
                   cause: EntityDamageCause.sonicBoom,
                   damagingProjectile: sonicBoom,
                   damagingEntity: wardzilla,
                 });
               } else {
                 // 普通实体：基础伤害 + 击退
-                entity?.applyKnockback({ x: nx, z: nz }, 2);
-                entity?.applyDamage(20, {
+                entity.applyKnockback({ x: nx, z: nz }, 2);
+                entity.applyDamage(20, {
                   cause: EntityDamageCause.sonicBoom,
                   damagingProjectile: sonicBoom,
                   damagingEntity: wardzilla,
@@ -139,7 +141,9 @@ export function sonicBoom(sonicBoom: Entity): void {
 
           // 清除附近掉落物
           nearbyItems.forEach((item: Entity) => {
-            if (item?.isValid) item?.remove();
+            if (item.isValid) {
+              item.remove();
+            }
           });
         } catch (error) {
           // 静默处理错误，避免中断执行
