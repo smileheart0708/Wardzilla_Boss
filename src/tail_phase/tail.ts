@@ -1,4 +1,5 @@
-import { Entity, EntityComponentTypes } from "@minecraft/server";
+import { Entity } from "@minecraft/server";
+import { readHealthCurrentValue } from "../entityComponent";
 import { readBooleanProperty, readNumberProperty } from "../entityProperty";
 import {
   executeTailWhipAttack,
@@ -29,8 +30,7 @@ export function wardzillaTailMechanics(wardzillaTail: Entity): void {
   let cooldown = readNumberProperty(wardzillaTail, "ptd:cooldown");
   const tailWhipTiming = readNumberProperty(wardzillaTail, "ptd:tail_whip_timing");
   const isAttacking = readBooleanProperty(wardzillaTail, "ptd:attacking");
-  const health =
-    wardzillaTail.getComponent(EntityComponentTypes.Health)?.currentValue ?? 0;
+  const health = readHealthCurrentValue(wardzillaTail, 0);
   const tailLocation = wardzillaTail.location;
 
   if (health <= TAIL_PHASE2_HEALTH_THRESHOLD) {

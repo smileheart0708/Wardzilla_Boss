@@ -13,10 +13,10 @@
 
 import {
   Entity,
-  EntityComponentTypes,
   GameMode,
 } from "@minecraft/server";
 import type { EntityProjectileComponent } from "@minecraft/server";
+import { getProjectileComponent } from "../entityComponent";
 import { calculateDistance } from "../boss_phase/boss";
 
 /**
@@ -144,7 +144,7 @@ export function projectileExplosion(source: Entity): void {
  * @param soul - 灵魂投射物实体
  */
 export function soulTracking(soul: Entity): void {
-  const projectile = soul.getComponent(EntityComponentTypes.Projectile);
+  const projectile = getProjectileComponent(soul);
   const projectileLocation = soul.location;
   const soulId = soul.id;
   const trackingTime = soulsTracking.get(soulId) ?? 0;

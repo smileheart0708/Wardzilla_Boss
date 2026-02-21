@@ -55,7 +55,8 @@
  * └─────────────────────────────────────────────────────────────┘
  */
 
-import { Entity, EntityComponentTypes } from "@minecraft/server";
+import { Entity } from "@minecraft/server";
+import { readHealthCurrentValue } from "../entityComponent";
 import { readBooleanProperty, readNumberProperty } from "../entityProperty";
 import {
   isSelectableBossAttack,
@@ -124,8 +125,7 @@ export function wardzillaMechanics(wardzilla: Entity): void {
   const deathTimer = readNumberProperty(wardzilla, "ptd:death_timer");
   const isSpawning = readBooleanProperty(wardzilla, "ptd:spawning");
   const isDead = readBooleanProperty(wardzilla, "ptd:dead");
-  const health =
-    wardzilla.getComponent(EntityComponentTypes.Health)?.currentValue ?? 0;
+  const health = readHealthCurrentValue(wardzilla, 0);
   const wardzillaLocation = wardzilla.location;
 
   // ========== 阶段 2：死亡检测 ==========

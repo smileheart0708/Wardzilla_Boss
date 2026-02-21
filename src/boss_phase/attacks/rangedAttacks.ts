@@ -1,10 +1,10 @@
 import {
   Entity,
-  EntityComponentTypes,
   EntityDamageCause,
   Player,
   system,
 } from "@minecraft/server";
+import { withProjectileComponent } from "../../entityComponent";
 import { readNumberProperty } from "../../entityProperty";
 import {
   COMMON_EXCLUDE_TYPES,
@@ -304,9 +304,6 @@ export function handleRangedAttackCategory(
             break;
           case 34:
             if (chargedShot) {
-              const projectile = chargedShot.getComponent(
-                EntityComponentTypes.Projectile,
-              );
               const projectileLocation = chargedShot.location;
               const speed = 1.3;
 
@@ -335,7 +332,9 @@ export function handleRangedAttackCategory(
                 y: unitVector.y * speed,
                 z: unitVector.z * speed,
               };
-              projectile?.shoot(velocity);
+              withProjectileComponent(chargedShot, (projectileComponent) => {
+                projectileComponent.shoot(velocity);
+              });
 
               // === 投射物朝向计算 ===
               // 需要计算yaw和pitch让投射物模型朝向正确
@@ -431,9 +430,6 @@ export function handleRangedAttackCategory(
             break;
           case 35:
             if (sonicBoom) {
-              const projectile = sonicBoom.getComponent(
-                EntityComponentTypes.Projectile,
-              );
               const projectileLocation = sonicBoom.location;
               const speed = 2;
               const direction = {
@@ -455,7 +451,9 @@ export function handleRangedAttackCategory(
                 y: unitVector.y * speed,
                 z: unitVector.z * speed,
               };
-              projectile?.shoot(velocity);
+              withProjectileComponent(sonicBoom, (projectileComponent) => {
+                projectileComponent.shoot(velocity);
+              });
             }
             break;
         }
