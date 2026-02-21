@@ -20,7 +20,8 @@
  * 3. recoverTailUnexpectedDeath: 兜底机制，确保 Main 被召唤
  */
 
-import { Entity, EntityComponentTypes, system } from "@minecraft/server";
+import { Entity, system } from "@minecraft/server";
+import { readHealthCurrentValue, withHealthComponent } from "../entityComponent";
 import {
   TAIL_PHASE2_HEALTH_THRESHOLD,
   TAIL_PHASE2_SUMMON_DELAY,
@@ -41,7 +42,8 @@ const tailPhaseTransitionPending = new Set<string>();
  */
 function readBoolProperty(entity: Entity, propertyId: string): boolean {
   try {
-    return (entity.getProperty(propertyId) as boolean) ?? false;
+    const value = entity.getProperty(propertyId);
+    return typeof value === "boolean" ? value : false;
   } catch {
     return false;
   }
@@ -73,11 +75,7 @@ function isEntityValid(entity: Entity): boolean {
  * 安全获取实体当前血量
  */
 function getHealthValue(entity: Entity): number | undefined {
-  try {
-    return entity.getComponent(EntityComponentTypes.Health)?.currentValue;
-  } catch {
-    return undefined;
-  }
+  return readHealthCurrentValue(entity);
 }
 
 /**
@@ -87,10 +85,11 @@ function getHealthValue(entity: Entity): number | undefined {
  */
 function applyHealthFloor(entity: Entity, floor: number): void {
   try {
-    const healthComponent = entity.getComponent(EntityComponentTypes.Health);
-    if (healthComponent && healthComponent.currentValue < floor) {
-      healthComponent.setCurrentValue(floor);
-    }
+    withHealthComponent(entity, (healthComponent) => {
+      if (healthComponent.currentValue < floor) {
+        healthComponent.setCurrentValue(floor);
+      }
+    });
   } catch {
     // 忽略血量回拉异常，避免影响主事件链
   }

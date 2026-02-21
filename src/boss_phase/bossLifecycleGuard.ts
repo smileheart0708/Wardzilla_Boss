@@ -15,7 +15,8 @@
  * 2. recoverBossUnexpectedDeath: 兜底机制，确保掉落物生成
  */
 
-import { Entity, EntityComponentTypes, ItemStack } from "@minecraft/server";
+import { Entity, ItemStack } from "@minecraft/server";
+import { readHealthCurrentValue, withHealthComponent } from "../entityComponent";
 import { BOSS_DEATH_HEALTH_THRESHOLD } from "./bossConstants";
 
 /**
@@ -38,7 +39,8 @@ function randomInt(min: number, max: number): number {
  */
 function readBoolProperty(entity: Entity, propertyId: string): boolean {
   try {
-    return (entity.getProperty(propertyId) as boolean) ?? false;
+    const value = entity.getProperty(propertyId);
+    return typeof value === "boolean" ? value : false;
   } catch {
     return false;
   }
@@ -50,11 +52,7 @@ function readBoolProperty(entity: Entity, propertyId: string): boolean {
  * @returns 血量值，失败时返回 undefined
  */
 function getHealthValue(entity: Entity): number | undefined {
-  try {
-    return entity.getComponent(EntityComponentTypes.Health)?.currentValue;
-  } catch {
-    return undefined;
-  }
+  return readHealthCurrentValue(entity);
 }
 
 /**
@@ -68,10 +66,11 @@ function getHealthValue(entity: Entity): number | undefined {
  */
 function applyHealthFloor(entity: Entity, floor: number): void {
   try {
-    const healthComponent = entity.getComponent(EntityComponentTypes.Health);
-    if (healthComponent && healthComponent.currentValue < floor) {
-      healthComponent.setCurrentValue(floor);
-    }
+    withHealthComponent(entity, (healthComponent) => {
+      if (healthComponent.currentValue < floor) {
+        healthComponent.setCurrentValue(floor);
+      }
+    });
   } catch {
     // 忽略血量回拉异常，避免影响主事件链
   }
