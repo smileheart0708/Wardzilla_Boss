@@ -12,11 +12,10 @@ Minecraft Bedrock 附加包项目：TypeScript 编写 Boss 脚本，esbuild 打�
 pnpm typecheck   # tsc --noEmit
 pnpm build       # typecheck + 打包到 Wardzilla Boss_bp/scripts/ptd/wardzilla/main.js
 pnpm build:dev   # 跳过 typecheck，保留 console/debugger
-pnpm rebuild     # clean + build
 ```
 
 - 改完 `src/**` 必须执行 `pnpm build`。游戏实际加载的是 BP 里的 `main.js`，只跑 `typecheck` 不会更新运行时。
-- 不要手改 `Wardzilla Boss_bp/scripts/ptd/wardzilla/main.js`；它是生成物，`pnpm clean` 会删除整个 `scripts/ptd/wardzilla` 目录。
+- 不要手改 `Wardzilla Boss_bp/scripts/ptd/wardzilla/main.js`；它是生成物，`esbuild --outfile` 每次覆盖该固定路径，无需 clean 脚本。
 - `build` 会 `--drop:console --drop:debugger`，调试日志要用 `build:dev`。
 - 构建把 `@minecraft/server`、`@minecraft/server-ui`、`@minecraft/server-gametest` 设为 external，不要把这三个打进 bundle。
 - `package.json` 解析 `@minecraft/server` 为 `^2.6.0`，但 BP `manifest.json` 声明的是 `2.5.0`；使用 2.6 新 API 前先对齐版本。

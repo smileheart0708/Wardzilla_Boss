@@ -1,5 +1,6 @@
-# 构建直接调用 esbuild / rimraf / tsc CLI，不依赖 @minecraft/core-build-tasks。
+# 构建直接调用 esbuild / tsc CLI，不依赖 @minecraft/core-build-tasks。
 # 该包会拉入 eslint、vitest、api-extractor 等整套工具链，本仓库从未使用，故移除以免 lockfile 冗余。
+# 输出为固定路径 main.js，esbuild --outfile 每次覆盖，无需 rimraf 清理目录。
 # pnpm 默认阻止依赖的 postinstall 脚本，esbuild 需下载平台二进制，因此单独放行。
 allowBuilds:
   esbuild: true
