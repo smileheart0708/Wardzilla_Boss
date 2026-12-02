@@ -70,7 +70,7 @@ world.afterEvents.entityLoad.subscribe((data) => {
  */
 world.afterEvents.explosion.subscribe((data) => {
   const source = data.source;
-  if (source) projectileExplosion(source);
+  if (source?.isValid) projectileExplosion(source);
 });
 
 /**

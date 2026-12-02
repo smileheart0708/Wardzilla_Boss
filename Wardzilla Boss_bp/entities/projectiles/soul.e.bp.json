@@ -10,19 +10,19 @@
       "properties": {
         "ptd:rotation_x": {
           "type": "float",
-          "default": 0,
+          "default": 0.0,
           "range": [
-            -360,
-            360
+            -360.0,
+            360.0
           ],
           "client_sync": true
         },
         "ptd:rotation_y": {
           "type": "float",
-          "default": 0,
+          "default": 0.0,
           "range": [
-            -360,
-            360
+            -360.0,
+            360.0
           ],
           "client_sync": true
         }

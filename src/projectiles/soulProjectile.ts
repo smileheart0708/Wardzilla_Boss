@@ -86,10 +86,15 @@ export function projectileHit(
  * @param source - 引发爆炸的实体
  */
 export function projectileExplosion(source: Entity): void {
-  const sourceLocation = source.location;
+  if (!source.isValid) {
+    return;
+  }
+
   const sourceType = source.typeId;
 
   if (sourceType === "ptd:chargeshot") {
+    const sourceLocation = source.location;
+
     // 获取爆炸范围内的所有实体
     const nearbyEntities = source.dimension.getEntities({
       location: sourceLocation,

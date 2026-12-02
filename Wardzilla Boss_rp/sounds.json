@@ -59,11 +59,6 @@
             "sound": "mob.warden.hurt",
             "volume": 1
           },
-          "idle": {
-            "pitch": 1,
-            "sound": "mob.warden.idle",
-            "volume": 3
-          },
           "step": {
             "pitch": 1,
             "sound": "mob.warden.step",
